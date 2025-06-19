@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": "1750350870567",
+    "timestamp": "2025-06-19T16:34:30.567Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalEur": 8.02,
+        "totalMur": 377,
+        "totalFcfa": 321,
+        "exchangeRate": 40,
+        "productCount": 2
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<c2cecb80-c2e5-a6e5-1a71-a5fd49c406c5@gmail.com>"
+      }
+    ]
+  },
+  {
+    "id": "1750350759251",
+    "timestamp": "2025-06-19T16:32:39.251Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalEur": 8.02,
+        "totalMur": 377,
+        "totalFcfa": 321,
+        "exchangeRate": 40,
+        "productCount": 2
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<08e94d2b-4567-f8eb-558d-99c060499619@gmail.com>"
+      }
+    ]
+  },
+  {
+    "id": "1750350731399",
+    "timestamp": "2025-06-19T16:32:11.399Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalEur": 8.02,
+        "totalMur": 377,
+        "totalFcfa": 321,
+        "exchangeRate": 40,
+        "productCount": 2
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<15435f28-7f66-a694-74e0-58b5c6867556@gmail.com>"
+      }
+    ]
+  },
+  {
+    "id": "1750350464642",
+    "timestamp": "2025-06-19T16:27:44.642Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalEur": 8.02,
+        "totalMur": 377,
+        "totalFcfa": 321,
+        "exchangeRate": 40,
+        "productCount": 2
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<16233759-1d24-23be-6c02-f46b697204cd@gmail.com>"
+      }
+    ]
+  },
+  {
+    "id": "1750349208164",
+    "timestamp": "2025-06-19T16:06:48.164Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalEur": 8.02,
+        "totalMur": 377,
+        "totalFcfa": 321,
+        "exchangeRate": 40,
+        "productCount": 2
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<02bc03a4-0449-1876-be9a-77faff26ae9f@gmail.com>"
+      }
+    ]
+  }
+]

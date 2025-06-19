@@ -111,43 +111,48 @@ const EmailSection: React.FC<EmailSectionProps> = ({ results }) => {
             </div>
 
             <div className="space-y-3">
-              {successfulResults.map((result, index) => (
-                <div
-                  key={index}
-                  className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg"
-                >
-                  <input
-                    type="checkbox"
-                    id={`client-${index}`}
-                    checked={selectedClients.includes(result.data!.name)}
-                    onChange={() => toggleClientSelection(result.data!.name)}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                  />
-                  <label
-                    htmlFor={`client-${index}`}
-                    className="flex-1 cursor-pointer"
+              {successfulResults.map((result, index) => {
+                return result && result.data ? (
+                  <div
+                    key={index}
+                    className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg"
                   >
-                    <div className="flex justify-between items-center">
-                      <div>
-                        <p className="font-medium text-gray-900">
-                          {result.data!.name}
-                        </p>
-                        <p className="text-sm text-gray-600">
-                          {result.data!.email}
-                        </p>
+                    <input
+                      type="checkbox"
+                      id={`client-${index}`}
+                      checked={selectedClients.includes(result.data!.name)}
+                      onChange={() => toggleClientSelection(result.data!.name)}
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    />
+                    <label
+                      htmlFor={`client-${index}`}
+                      className="flex-1 cursor-pointer"
+                    >
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <p className="font-medium text-gray-900">
+                            {result?.data?.name}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            {result?.data?.email}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-medium text-gray-900">
+                            €{result?.data?.totalEur?.toFixed(2) || "0.00"}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            {result?.data?.totalFcfa?.toLocaleString() || "0"}{" "}
+                            FCFA
+                          </p>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-medium text-gray-900">
-                          €{result.data!.totalEur.toFixed(2)}
-                        </p>
-                        <p className="text-sm text-gray-600">
-                          {result.data!.totalFcfa.toLocaleString()} FCFA
-                        </p>
-                      </div>
-                    </div>
-                  </label>
-                </div>
-              ))}
+                    </label>
+                  </div>
+                ) : (
+                  <></>
+                );
+              })}
             </div>
 
             <div className="mt-4 text-sm text-gray-600">

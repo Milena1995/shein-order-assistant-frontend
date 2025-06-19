@@ -17,6 +17,8 @@ function App() {
     { id: "history", label: "Historique", icon: History },
   ];
 
+  console.log({ results });
+
   return (
     <div className="min-h-screen w-full bg-gray-50">
       {/* Header */}

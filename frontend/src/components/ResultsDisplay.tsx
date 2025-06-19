@@ -98,10 +98,10 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
                   </div>
                   <div className="text-right">
                     <p className="text-lg font-semibold text-green-700">
-                      €{result.data?.totalEur.toFixed(2)}
+                      €{result.data?.totalEur?.toFixed(2) || "0.00"}
                     </p>
                     <p className="text-sm text-gray-600">
-                      {result.data?.totalFcfa.toLocaleString()} FCFA
+                      {result.data?.totalFcfa?.toLocaleString() || "0"} FCFA
                     </p>
                   </div>
                 </div>
@@ -109,19 +109,19 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                   <div>
                     <span className="text-gray-500">Taux:</span>
-                    <span className="ml-1 font-medium">
+                    <span className="ml-1 font-medium text-gray-500">
                       {result.data?.exchangeRate}
                     </span>
                   </div>
                   <div>
                     <span className="text-gray-500">Paniers:</span>
-                    <span className="ml-1 font-medium">
+                    <span className="ml-1 font-medium text-gray-500">
                       {result.data?.cartCount}
                     </span>
                   </div>
                   <div>
                     <span className="text-gray-500">Produits:</span>
-                    <span className="ml-1 font-medium">
+                    <span className="ml-1 font-medium text-gray-500">
                       {result.data?.productCount}
                     </span>
                   </div>
@@ -138,16 +138,29 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
                       <summary className="cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
                         Voir les produits ({result.data.products.length})
                       </summary>
-                      <div className="mt-2 space-y-1">
+                      <div className="mt-2 space-y-3">
                         {result.data.products.map((product, productIndex) => (
                           <div
                             key={productIndex}
-                            className="text-xs text-gray-600 flex justify-between"
+                            className="bg-white p-4 rounded-md border border-gray-200 shadow-sm"
                           >
-                            <span>{product.name}</span>
-                            <span>
-                              Qty: {product.quantity} - {product.price}
-                            </span>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                              <div className="col-span-2">
+                                <p className="font-medium text-gray-800 mb-2">
+                                  {product.name}
+                                </p>
+                              </div>
+                              <div className="flex flex-col md:items-end">
+                                <div className="flex space-x-3 mb-1">
+                                  <span className="bg-blue-50 px-3 py-1 rounded-full text-blue-700 font-medium">
+                                    Qté: {product.quantity}
+                                  </span>
+                                  <span className="bg-green-50 px-3 py-1 rounded-full text-green-700 font-medium">
+                                    {product.price}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         ))}
                       </div>

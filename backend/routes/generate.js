@@ -79,6 +79,25 @@ router.post("/", async (req, res) => {
         const rate = parseFloat(exchangeRate);
         const totalMur = Math.round(totalUsd * rate);
 
+        // For EUR/FCFA conversion (assuming EUR is the base currency)
+        // If the currency is USD to MUR, we need to convert USD to EUR first, then EUR to FCFA
+        // For now, we'll use the same rate structure but adapt for different currency pairs
+        let totalEur = 0;
+        let totalFcfa = 0;
+
+        if (currency.from === "USD" && currency.to === "MUR") {
+          // Keep existing logic
+          totalEur = totalUsd * 0.85; // Approximate USD to EUR conversion
+          totalFcfa = totalEur * rate; // Use the same rate for FCFA conversion
+        } else if (currency.from === "EUR" && currency.to === "FCFA") {
+          totalEur = totalUsd; // Assuming scraped prices are in EUR
+          totalFcfa = totalEur * rate;
+        } else {
+          // Default fallback
+          totalEur = totalUsd * 0.85;
+          totalFcfa = totalEur * rate;
+        }
+
         results.push({
           client: name,
           email: email,
@@ -88,7 +107,10 @@ router.post("/", async (req, res) => {
             email,
             products: allProducts,
             totalUsd: totalUsd,
+            totalEur: Math.round(totalEur * 100) / 100, // Round to 2 decimal places
             totalMur: totalMur,
+            totalFcfa: Math.round(totalFcfa),
+            exchangeRate: rate,
             cartCount: cartLinks.filter((link) => link.trim()).length,
             productCount: allProducts.length,
           },

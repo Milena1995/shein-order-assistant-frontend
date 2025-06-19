@@ -9,15 +9,21 @@
     "dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["shein", "order", "assistant", "scraping"],
+  "keywords": [
+    "shein",
+    "order",
+    "assistant",
+    "scraping"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2",
+    "chalk": "^5.4.1",
     "cors": "^2.8.5",
-    "playwright": "^1.40.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
     "nodemailer": "^6.9.7",
-    "dotenv": "^16.3.1"
+    "playwright": "^1.40.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"

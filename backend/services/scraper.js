@@ -70,85 +70,56 @@ export class SheinScraper {
       const products = await page.evaluate(() => {
         const items = [];
 
-        // Try multiple selectors for different Shein cart layouts
-        const selectors = [
-          '[data-testid="cart-item"]',
-          ".cart-item",
-          ".product-item",
-          ".goods-item",
-          '[class*="cart"] [class*="item"]',
-        ];
-
-        let productElements = [];
-        for (const selector of selectors) {
-          productElements = document.querySelectorAll(selector);
-          if (productElements.length > 0) break;
+        // Target the main cart list container
+        const cartContainer = document.querySelector(".csl-cart-list");
+        if (!cartContainer) {
+          console.log("Cart container not found");
+          return items;
         }
+
+        // Get all cart items
+        const productElements =
+          cartContainer.querySelectorAll(".csl-cart-item");
 
         productElements.forEach((item, index) => {
           try {
-            // Try to find product name
-            const nameSelectors = [
-              '[data-testid="product-name"]',
-              ".product-name",
-              ".goods-name",
-              "h3",
-              "h4",
-              "h5",
-              '[class*="name"]',
-              '[class*="title"]',
-            ];
+            // Get product name from the right-top section
+            const nameElement = item.querySelector(
+              ".bsc-cart-item-main__right-top a"
+            );
+            const name = nameElement
+              ? nameElement.textContent.trim()
+              : `Product ${index + 1}`;
 
-            let name = "";
-            for (const selector of nameSelectors) {
-              const nameEl = item.querySelector(selector);
-              if (nameEl && nameEl.textContent.trim()) {
-                name = nameEl.textContent.trim();
-                break;
-              }
-            }
-
-            // Try to find price
-            const priceSelectors = [
-              '[data-testid="price"]',
-              ".price",
-              ".goods-price",
-              '[class*="price"]',
-              '[class*="cost"]',
-            ];
-
+            // Get price from the price section
             let price = "";
-            for (const selector of priceSelectors) {
-              const priceEl = item.querySelector(selector);
-              if (priceEl && priceEl.textContent.trim()) {
-                price = priceEl.textContent.trim();
-                break;
+            const priceMainElement = item.querySelector(
+              ".bsc-cart-item-goods-price__main"
+            );
+            if (priceMainElement) {
+              const salePriceElement = priceMainElement.querySelector(
+                ".bsc-cart-item-goods-price__sale-price"
+              );
+              if (salePriceElement) {
+                price = salePriceElement.textContent.trim();
               }
             }
 
-            // Try to find quantity
-            const quantitySelectors = [
-              '[data-testid="quantity"]',
-              ".quantity",
-              ".qty",
-              'input[type="number"]',
-              '[class*="quantity"]',
-            ];
-
-            let quantity = "1";
-            for (const selector of quantitySelectors) {
-              const qtyEl = item.querySelector(selector);
-              if (qtyEl) {
-                quantity = qtyEl.value || qtyEl.textContent.trim() || "1";
-                break;
-              }
+            // Get quantity
+            let quantity = 1;
+            const quantityInput = item.querySelector(
+              'input[type="number"], .bsc-cart-item-goods-quantity__input'
+            );
+            if (quantityInput) {
+              quantity = parseInt(quantityInput.value) || 1;
             }
 
+            // Only add if we have at least a name or price
             if (name || price) {
               items.push({
-                name: name || `Product ${index + 1}`,
+                name: name,
                 price: price || "0",
-                quantity: parseInt(quantity) || 1,
+                quantity: quantity,
                 rawPrice: price,
               });
             }
@@ -159,24 +130,16 @@ export class SheinScraper {
 
         // If no products found, try to get total from cart summary
         if (items.length === 0) {
-          const totalSelectors = [
-            '[data-testid="total"]',
-            ".total",
-            ".cart-total",
-            '[class*="total"]',
-          ];
-
-          for (const selector of totalSelectors) {
-            const totalEl = document.querySelector(selector);
-            if (totalEl && totalEl.textContent.trim()) {
-              items.push({
-                name: "Cart Total",
-                price: totalEl.textContent.trim(),
-                quantity: 1,
-                rawPrice: totalEl.textContent.trim(),
-              });
-              break;
-            }
+          const totalElement = document.querySelector(
+            ".bsc-cart-total__value, .bsc-cart-summary__value"
+          );
+          if (totalElement && totalElement.textContent.trim()) {
+            items.push({
+              name: "Cart Total",
+              price: totalElement.textContent.trim(),
+              quantity: 1,
+              rawPrice: totalElement.textContent.trim(),
+            });
           }
         }
 
