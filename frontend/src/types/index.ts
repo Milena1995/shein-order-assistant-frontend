@@ -21,9 +21,7 @@ export interface ProcessedClient {
     email: string;
     products: Product[];
     totalUsd: number;
-    totalEur: number;
     totalMur: number;
-    totalFcfa: number;
     cartCount: number;
     exchangeRate: number;
     productCount: number;
@@ -52,10 +50,8 @@ export interface OrderHistory {
     name: string;
     email: string;
     totalUsd: number;
-    totalEur: number;
-    totalFcfa: number;
-    exchangeRate: number;
     totalMur: number;
+    exchangeRate: number;
     productCount: number;
   }[];
   emailResults: EmailResult[];

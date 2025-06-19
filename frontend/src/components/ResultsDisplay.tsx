@@ -98,10 +98,10 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
                   </div>
                   <div className="text-right">
                     <p className="text-lg font-semibold text-green-700">
-                      €{result.data?.totalEur?.toFixed(2) || "0.00"}
+                      ${result.data?.totalUsd?.toFixed(2) || "0.00"}
                     </p>
                     <p className="text-sm text-gray-600">
-                      {result.data?.totalFcfa?.toLocaleString() || "0"} FCFA
+                      Rs {result.data?.totalMur?.toLocaleString() || "0"}
                     </p>
                   </div>
                 </div>

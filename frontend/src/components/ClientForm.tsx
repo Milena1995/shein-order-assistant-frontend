@@ -217,8 +217,6 @@ const ClientForm: React.FC<ClientFormProps> = ({
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             >
               <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
             </select>
           </div>
 
@@ -232,9 +230,6 @@ const ClientForm: React.FC<ClientFormProps> = ({
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             >
               <option value="MUR">MUR (Rs)</option>
-              <option value="FCFA">FCFA</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="USD">USD ($)</option>
             </select>
           </div>
 

@@ -139,11 +139,7 @@ const EmailSection: React.FC<EmailSectionProps> = ({ results }) => {
                         </div>
                         <div className="text-right">
                           <p className="font-medium text-gray-900">
-                            €{result?.data?.totalEur?.toFixed(2) || "0.00"}
-                          </p>
-                          <p className="text-sm text-gray-600">
-                            {result?.data?.totalFcfa?.toLocaleString() || "0"}{" "}
-                            FCFA
+                            Rs {result?.data?.totalMur?.toFixed(2) || "0.00"}
                           </p>
                         </div>
                       </div>

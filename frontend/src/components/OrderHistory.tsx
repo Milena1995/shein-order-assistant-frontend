@@ -1,13 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { History, Calendar, Users, Euro, Trash2, Eye, Loader2 } from 'lucide-react';
-import { OrderHistory as OrderHistoryType } from '../types';
-import apiService from '../services/api';
+import React, { useState, useEffect } from "react";
+import {
+  History,
+  Calendar,
+  Users,
+  DollarSign,
+  Trash2,
+  Eye,
+  Loader2,
+} from "lucide-react";
+import { OrderHistory as OrderHistoryType } from "../types";
+import apiService from "../services/api";
 
 const OrderHistory: React.FC = () => {
   const [orders, setOrders] = useState<OrderHistoryType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string>('');
-  const [selectedOrder, setSelectedOrder] = useState<OrderHistoryType | null>(null);
+  const [error, setError] = useState<string>("");
+  const [selectedOrder, setSelectedOrder] = useState<OrderHistoryType | null>(
+    null
+  );
 
   useEffect(() => {
     loadOrderHistory();
@@ -17,50 +27,50 @@ const OrderHistory: React.FC = () => {
     try {
       setIsLoading(true);
       const response = await apiService.getOrderHistory();
-      
+
       if (response.success) {
         setOrders(response.orders);
-        setError('');
+        setError("");
       } else {
-        setError('Erreur lors du chargement de l\'historique');
+        setError("Erreur lors du chargement de l'historique");
       }
     } catch (error: any) {
-      console.error('History error:', error);
-      setError('Erreur de connexion au serveur');
+      console.error("History error:", error);
+      setError("Erreur de connexion au serveur");
     } finally {
       setIsLoading(false);
     }
   };
 
   const deleteOrder = async (orderId: string) => {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')) {
+    if (!confirm("Êtes-vous sûr de vouloir supprimer cette commande ?")) {
       return;
     }
 
     try {
       const response = await apiService.deleteOrder(orderId);
-      
+
       if (response.success) {
-        setOrders(orders.filter(order => order.id !== orderId));
+        setOrders(orders.filter((order) => order.id !== orderId));
         if (selectedOrder?.id === orderId) {
           setSelectedOrder(null);
         }
       } else {
-        setError('Erreur lors de la suppression');
+        setError("Erreur lors de la suppression");
       }
     } catch (error: any) {
-      console.error('Delete error:', error);
-      setError('Erreur lors de la suppression');
+      console.error("Delete error:", error);
+      setError("Erreur lors de la suppression");
     }
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleString('fr-FR', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+    return new Date(dateString).toLocaleString("fr-FR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
@@ -69,7 +79,9 @@ const OrderHistory: React.FC = () => {
       <div className="bg-white rounded-lg shadow-sm border p-6">
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-600">Chargement de l'historique...</span>
+          <span className="ml-2 text-gray-600">
+            Chargement de l'historique...
+          </span>
         </div>
       </div>
     );
@@ -85,7 +97,7 @@ const OrderHistory: React.FC = () => {
             Historique des Commandes
           </h2>
         </div>
-        
+
         {error && (
           <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
             <p className="text-red-700 text-sm">{error}</p>
@@ -107,17 +119,25 @@ const OrderHistory: React.FC = () => {
           <div className="space-y-4">
             {orders.map((order) => {
               const totalClients = order.clients.length;
-              const totalEur = order.clients.reduce((sum, client) => sum + client.totalEur, 0);
-              const totalFcfa = order.clients.reduce((sum, client) => sum + client.totalFcfa, 0);
-              const successfulEmails = order.emailResults.filter(r => r.success).length;
+              const totalUsd = order.clients.reduce(
+                (sum, client) => sum + client.totalUsd,
+                0
+              );
+              const totalMur = order.clients.reduce(
+                (sum, client) => sum + client.totalMur,
+                0
+              );
+              const successfulEmails = order.emailResults.filter(
+                (r) => r.success
+              ).length;
 
               return (
                 <div
                   key={order.id}
                   className={`bg-white rounded-lg shadow-sm border p-4 cursor-pointer transition-colors ${
                     selectedOrder?.id === order.id
-                      ? 'border-purple-300 bg-purple-50'
-                      : 'hover:border-gray-300'
+                      ? "border-purple-300 bg-purple-50"
+                      : "hover:border-gray-300"
                   }`}
                   onClick={() => setSelectedOrder(order)}
                 >
@@ -132,11 +152,15 @@ const OrderHistory: React.FC = () => {
                       <div className="flex items-center space-x-4 text-sm">
                         <div className="flex items-center space-x-1">
                           <Users className="h-4 w-4 text-blue-500" />
-                          <span>{totalClients} clients</span>
+                          <span className="text-gray-400">
+                            {totalClients} clients
+                          </span>
                         </div>
                         <div className="flex items-center space-x-1">
-                          <Euro className="h-4 w-4 text-green-500" />
-                          <span>€{totalEur.toFixed(2)}</span>
+                          <DollarSign className="h-4 w-4 text-green-500" />
+                          <span className="text-gray-400">
+                            ${totalUsd.toFixed(2)}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -166,12 +190,14 @@ const OrderHistory: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-4 text-xs">
                     <div>
-                      <span className="text-gray-500">Total FCFA:</span>
-                      <span className="ml-1 font-medium">{totalFcfa.toLocaleString()}</span>
+                      <span className="text-gray-500">Total MUR:</span>
+                      <span className="ml-1 font-medium text-gray-400">
+                        Rs {totalMur.toLocaleString()}
+                      </span>
                     </div>
                     <div>
                       <span className="text-gray-500">Emails:</span>
-                      <span className="ml-1 font-medium">
+                      <span className="ml-1 font-medium text-gray-400">
                         {successfulEmails}/{order.emailResults.length}
                       </span>
                     </div>
@@ -188,16 +214,20 @@ const OrderHistory: React.FC = () => {
                 <h3 className="text-lg font-medium text-gray-900 mb-4">
                   Détails de la Commande
                 </h3>
-                
+
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-gray-500">Date:</span>
-                      <p className="font-medium">{formatDate(selectedOrder.timestamp)}</p>
+                      <p className="font-medium text-gray-500">
+                        {formatDate(selectedOrder.timestamp)}
+                      </p>
                     </div>
                     <div>
                       <span className="text-gray-500">ID:</span>
-                      <p className="font-medium font-mono text-xs">{selectedOrder.id}</p>
+                      <p className="font-medium font-mono text-xs text-gray-500">
+                        {selectedOrder.id}
+                      </p>
                     </div>
                   </div>
 
@@ -209,18 +239,22 @@ const OrderHistory: React.FC = () => {
                           <div className="flex justify-between items-start">
                             <div>
                               <p className="font-medium">{client.name}</p>
-                              <p className="text-sm text-gray-600">{client.email}</p>
+                              <p className="text-sm text-gray-600">
+                                {client.email}
+                              </p>
                               <p className="text-xs text-gray-500">
                                 {client.productCount} produits
                               </p>
-                            </div>
+                            </div>{" "}
                             <div className="text-right">
-                              <p className="font-medium">€{client.totalEur.toFixed(2)}</p>
+                              <p className="font-medium">
+                                ${client.totalUsd.toFixed(2)}
+                              </p>
                               <p className="text-sm text-gray-600">
-                                {client.totalFcfa.toLocaleString()} FCFA
+                                Rs {client.totalMur.toLocaleString()}
                               </p>
                               <p className="text-xs text-gray-500">
-                                Taux: {client.exchangeRate}
+                                Rate: {client.exchangeRate} MUR/USD
                               </p>
                             </div>
                           </div>
@@ -230,15 +264,17 @@ const OrderHistory: React.FC = () => {
                   </div>
 
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-2">Résultats Email</h4>
+                    <h4 className="font-medium text-gray-900 mb-2">
+                      Résultats Email
+                    </h4>
                     <div className="space-y-2">
                       {selectedOrder.emailResults.map((result, index) => (
                         <div
                           key={index}
                           className={`flex items-center space-x-2 p-2 rounded text-sm ${
                             result.success
-                              ? 'bg-green-50 text-green-700'
-                              : 'bg-red-50 text-red-700'
+                              ? "bg-green-50 text-green-700"
+                              : "bg-red-50 text-red-700"
                           }`}
                         >
                           {result.success ? (
@@ -248,7 +284,7 @@ const OrderHistory: React.FC = () => {
                           )}
                           <span className="flex-1">{result.client}</span>
                           <span className="text-xs">
-                            {result.success ? 'Envoyé' : 'Échec'}
+                            {result.success ? "Envoyé" : "Échec"}
                           </span>
                         </div>
                       ))}
