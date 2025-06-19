@@ -2,15 +2,19 @@ services:
   - type: web
     name: shein-backend
     env: node
+    rootDir: backend
     buildCommand: npm install && npx playwright install --with-deps
     startCommand: npm start
-    rootDir: backend
     envVars:
       - key: NODE_ENV
         value: production
 
-  - type: static
+  - type: web
     name: shein-frontend
-    buildCommand: npm install && npm run build
-    publishDir: dist
+    env: node
     rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npx serve -s dist -l 4173
+    envVars:
+      - key: PORT
+        value: "4173"
