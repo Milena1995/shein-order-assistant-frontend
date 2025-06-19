@@ -75,3 +75,9 @@ export interface GroupedOrder {
 
 // If you want to keep the OrderHistory name, use this instead:
 export type OrderHistory = OrderHistoryRow;
+
+// Authentication types
+export interface AuthState {
+  isAuthenticated: boolean;
+  timestamp: number;
+}

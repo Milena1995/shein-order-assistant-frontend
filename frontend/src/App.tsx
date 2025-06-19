@@ -1,21 +1,43 @@
-import React, { useState } from "react";
-import { ShoppingCart, Mail, History, Plus } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { ShoppingCart, History, LogOut } from "lucide-react";
 import ClientForm from "./components/ClientForm";
 import ResultsDisplay from "./components/ResultsDisplay";
 import EmailSection from "./components/EmailSection";
 import OrderHistory from "./components/OrderHistory";
+import SecurityPage from "./components/SecurityPage";
 import { Client, ProcessedClient } from "./types";
+import { isAuthenticated, clearAuth } from "./utils/auth";
 
 function App() {
   const [activeTab, setActiveTab] = useState<"form" | "history">("form");
   const [clients, setClients] = useState<Client[]>([]);
   const [results, setResults] = useState<ProcessedClient[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [authenticated, setAuthenticated] = useState<boolean>(false);
+
+  // Check authentication status on component mount
+  useEffect(() => {
+    setAuthenticated(isAuthenticated());
+  }, []);
+
+  const handleAuthenticated = () => {
+    setAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    clearAuth();
+    setAuthenticated(false);
+  };
 
   const tabs = [
     { id: "form", label: "Nouvelle Commande", icon: ShoppingCart },
     { id: "history", label: "Historique", icon: History },
   ];
+
+  // Show security page if not authenticated
+  if (!authenticated) {
+    return <SecurityPage onAuthenticated={handleAuthenticated} />;
+  }
 
   return (
     <div className="min-h-screen w-full bg-gray-50">
@@ -36,6 +58,16 @@ function App() {
                 </p>
               </div>
             </div>
+
+            {/* Logout Button */}
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+              title="Se déconnecter"
+            >
+              <LogOut className="h-5 w-5" />
+              <span className="hidden sm:inline">Déconnexion</span>
+            </button>
           </div>
         </div>
       </header>

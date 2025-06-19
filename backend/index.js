@@ -10,6 +10,7 @@ import { initializeDatabase } from "./services/database.js";
 import generateRoutes from "./routes/generate.js";
 import sendRoutes from "./routes/send.js";
 import historyRoutes from "./routes/history.js";
+import authRoutes from "./routes/auth.js";
 
 dotenv.config();
 
@@ -36,6 +37,7 @@ try {
 await initializeDatabase();
 
 // Routes
+app.use("/api/auth", authRoutes);
 app.use("/api/generate", generateRoutes);
 app.use("/api/send", sendRoutes);
 app.use("/api/history", historyRoutes);

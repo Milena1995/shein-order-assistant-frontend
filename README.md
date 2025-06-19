@@ -4,11 +4,13 @@ A full-stack web application that helps manage Shein orders for clients by scrap
 
 ## ✨ Features
 
+- **Simple Security**: 4-character code protection for application access
 - **Client Management**: Add multiple clients with their information and Shein cart links
 - **Smart Scraping**: Automatically extract product data from Shein cart URLs using Playwright
 - **Currency Conversion**: Calculate totals in EUR and convert to FCFA using custom exchange rates
 - **Email Automation**: Send personalized emails to clients with order summaries
 - **Order History**: Track and manage past orders with detailed records
+- **Session Management**: Secure 24-hour sessions with automatic logout
 - **Responsive Design**: Modern UI built with React, TypeScript, and TailwindCSS
 
 ## 🏗️ Tech Stack
@@ -98,6 +100,43 @@ The application will be available at:
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:3001
 
+## 🔐 Security
+
+The application includes a simple security page that requires a 4-character code to access the main application.
+
+### Security Setup Required
+- **Setup**: Run `./setup-security.sh` to configure your security code
+- **Storage**: Code stored securely in backend environment variables (NOT in source code)
+- **Session Duration**: 24 hours
+- **Validation**: Server-side authentication only
+- **Auto-logout**: Sessions expire automatically
+
+### First Time Access
+1. **Setup Security**: Run `./setup-security.sh` to set your 4-character code
+2. **Start Servers**: Backend and frontend must be running
+3. **Visit Application**: Go to http://localhost:3000
+4. **Enter Your Code**: Use the 4-character code you set during setup
+5. **Access Granted**: Your session will remain active for 24 hours
+
+### Logout
+- Click the logout button (🚪) in the top-right corner to end your session
+- Sessions automatically expire after 24 hours
+
+### Customizing the Security Code
+
+**Method 1: Re-run Setup Script (Recommended)**
+```bash
+./setup-security.sh
+```
+
+**Method 2: Manual Edit**
+```bash
+# Edit backend/.env
+SECURITY_CODE=YOUR_NEW_CODE
+```
+
+> **Security**: Your code is stored securely in environment variables and validated server-side. The code is NEVER visible in source code or git repository and can be different for each environment.
+
 ## 📖 How to Use
 
 ### 1. Add Clients
@@ -126,6 +165,7 @@ The application will be available at:
 ### Backend Routes
 
 - `GET /api/health` - Health check
+- `POST /api/auth/validate` - Validate security code (returns session info)
 - `POST /api/generate` - Process client carts and generate summaries
 - `POST /api/send` - Send emails to selected clients
 - `GET /api/history` - Get order history
