@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: shein-backend
+    env: node
+    buildCommand: npm install && npx playwright install --with-deps
+    startCommand: npm start
+    rootDir: backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+  - type: static
+    name: shein-frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    rootDir: frontend

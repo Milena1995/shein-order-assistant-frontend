@@ -1,110 +1,104 @@
-import express from 'express';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
-import fs from 'fs/promises';
+import express from "express";
+import { initializeDatabase, dbOperations } from "../services/database.js";
 
 const router = express.Router();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const db = await initializeDatabase();
 
-// Get order history
-router.get('/', async (req, res) => {
+router.get("/", async (req, res) => {
   try {
-    const ordersFile = join(__dirname, '..', 'data', 'orders.json');
+    const limit = parseInt(req.query.limit) || 100;
+    const orders = await dbOperations.getOrders(db, limit);
 
-    try {
-      const ordersData = await fs.readFile(ordersFile, 'utf-8');
-      const orders = JSON.parse(ordersData);
-
-      res.json({
-        success: true,
-        orders: orders
-      });
-
-    } catch (error) {
-      // If file doesn't exist or is invalid, return empty array
-      console.log('📝 No order history found, returning empty array');
-      res.json({
-        success: true,
-        orders: []
-      });
-    }
-
+    res.json({
+      success: true,
+      count: orders.length,
+      orders: orders,
+    });
   } catch (error) {
-    console.error('❌ History route error:', error);
+    console.error("❌ History route error:", error);
     res.status(500).json({
       success: false,
-      error: 'Failed to retrieve order history',
-      message: error.message
+      error: "Failed to retrieve order history",
+      message: error.message,
     });
   }
 });
 
-// Get specific order by ID
-router.get('/:id', async (req, res) => {
+router.get("/search", async (req, res) => {
+  try {
+    const { q } = req.query;
+    if (!q) {
+      return res.status(400).json({
+        success: false,
+        error: "Search query is required",
+      });
+    }
+
+    const results = await dbOperations.searchOrders(db, q);
+    res.json({
+      success: true,
+      count: results.length,
+      results: results,
+    });
+  } catch (error) {
+    console.error("❌ Search route error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Search failed",
+      message: error.message,
+    });
+  }
+});
+
+router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const ordersFile = join(__dirname, '..', 'data', 'orders.json');
+    const orders = await dbOperations.getOrderById(db, id);
 
-    const ordersData = await fs.readFile(ordersFile, 'utf-8');
-    const orders = JSON.parse(ordersData);
-
-    const order = orders.find(o => o.id === id);
-
-    if (!order) {
+    if (!orders || orders.length === 0) {
       return res.status(404).json({
         success: false,
-        error: 'Order not found'
+        error: "Order not found",
       });
     }
 
     res.json({
       success: true,
-      order: order
+      order: orders,
     });
-
   } catch (error) {
-    console.error('❌ History detail route error:', error);
+    console.error("❌ History detail route error:", error);
     res.status(500).json({
       success: false,
-      error: 'Failed to retrieve order',
-      message: error.message
+      error: "Failed to retrieve order",
+      message: error.message,
     });
   }
 });
 
-// Delete order by ID
-router.delete('/:id', async (req, res) => {
+router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const ordersFile = join(__dirname, '..', 'data', 'orders.json');
+    const result = await dbOperations.deleteOrder(db, id);
 
-    const ordersData = await fs.readFile(ordersFile, 'utf-8');
-    const orders = JSON.parse(ordersData);
-
-    const orderIndex = orders.findIndex(o => o.id === id);
-
-    if (orderIndex === -1) {
+    if (result.changes === 0) {
       return res.status(404).json({
         success: false,
-        error: 'Order not found'
+        error: "Order not found",
       });
     }
 
-    orders.splice(orderIndex, 1);
-    await fs.writeFile(ordersFile, JSON.stringify(orders, null, 2));
-
     res.json({
       success: true,
-      message: 'Order deleted successfully'
+      message: "Order deleted successfully",
+      deletedCount: result.changes,
     });
-
   } catch (error) {
-    console.error('❌ History delete route error:', error);
+    console.error("❌ History delete route error:", error);
     res.status(500).json({
       success: false,
-      error: 'Failed to delete order',
-      message: error.message
+      error: "Failed to delete order",
+      message: error.message,
     });
   }
 });

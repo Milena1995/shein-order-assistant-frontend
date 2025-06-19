@@ -31,7 +31,7 @@ export class EmailService {
   }
 
   generateEmailTemplate(clientData) {
-    const { name, products, totalUsd, totalMur, exchangeRate } = clientData;
+    const { name, products, total_usd, total_mur, exchange_rate } = clientData;
 
     const productList = products
       .map(
@@ -62,13 +62,13 @@ ${productList}
           <div style="background-color: #e8f5e8; padding: 15px; border-radius: 8px; margin: 20px 0;">
             <h3 style="color: #2d5a2d; margin-top: 0;">💰 Récapitulatif des prix :</h3>
             <p style="margin: 5px 0; color: #2d5a2d;">
-              <strong>Total en USD :</strong> $${totalUsd.toFixed(2)}
+              <strong>Total en USD :</strong> $${total_usd.toFixed(2)}
             </p>
             <p style="margin: 5px 0; color: #2d5a2d;">
-              <strong>Taux de change :</strong> ${exchangeRate} USD/MUR
+              <strong>Taux de change :</strong> ${exchange_rate} USD/MUR
             </p>
             <p style="margin: 5px 0; color: #2d5a2d; font-size: 18px;">
-              <strong> Total :</strong> ${totalMur.toLocaleString()} MUR
+              <strong> Total :</strong> ${total_mur.toLocaleString()} MUR
             </p>
           </div>
 
@@ -90,9 +90,9 @@ Produits commandés :
 ${productList}
 
 Récapitulatif des prix :
-- Total en USD : $${totalUsd.toFixed(2)}
-- Taux de change : ${exchangeRate} USD/MUR
-- Total : ${totalMur.toLocaleString()} MUR
+- Total en USD : $${total_usd.toFixed(2)}
+- Taux de change : ${exchange_rate} USD/MUR
+- Total : ${total_mur.toLocaleString()} MUR
 
 Merci pour votre confiance !
       `,

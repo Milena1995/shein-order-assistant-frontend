@@ -7,7 +7,7 @@ router.post("/", async (req, res) => {
   const scraper = new SheinScraper();
 
   try {
-    const { clients, exchangeRate, orderDate, currency } = req.body;
+    const { clients, exchange_rate, orderDate, currency } = req.body;
 
     if (!clients || !Array.isArray(clients)) {
       return res.status(400).json({
@@ -15,9 +15,9 @@ router.post("/", async (req, res) => {
       });
     }
 
-    if (!exchangeRate || exchangeRate <= 0) {
+    if (!exchange_rate || exchange_rate <= 0) {
       return res.status(400).json({
-        error: "Invalid request: valid exchangeRate is required",
+        error: "Invalid request: valid exchange_rate is required",
       });
     }
 
@@ -53,7 +53,7 @@ router.post("/", async (req, res) => {
         console.log(`📋 Processing client: ${name}`);
 
         let allProducts = [];
-        let totalUsd = 0;
+        let total_usd = 0;
 
         // Scrape each cart link
         for (const cartLink of cartLinks) {
@@ -65,7 +65,7 @@ router.post("/", async (req, res) => {
 
             // Calculate total for this cart
             const cartTotal = scraper.calculateTotal(products);
-            totalUsd += cartTotal;
+            total_usd += cartTotal;
           } catch (error) {
             console.error(
               `❌ Failed to scrape cart ${cartLink}:`,
@@ -76,8 +76,8 @@ router.post("/", async (req, res) => {
         }
 
         // Convert using global exchange rate
-        const rate = parseFloat(exchangeRate);
-        const totalMur = Math.round(totalUsd * rate);
+        const rate = parseFloat(exchange_rate);
+        const total_mur = Math.round(total_usd * rate);
 
         // Only handle USD to MUR conversion
         if (currency.from !== "USD" || currency.to !== "MUR") {
@@ -92,18 +92,18 @@ router.post("/", async (req, res) => {
             name,
             email,
             products: allProducts,
-            totalUsd: totalUsd,
-            totalMur: totalMur,
-            exchangeRate: rate,
+            total_usd: total_usd,
+            total_mur: total_mur,
+            exchange_rate: rate,
             cartCount: cartLinks.filter((link) => link.trim()).length,
             productCount: allProducts.length,
           },
         });
 
         console.log(
-          `✅ Client ${name}: $${totalUsd.toFixed(
+          `✅ Client ${name}: $${total_usd.toFixed(
             2
-          )} (${totalMur.toLocaleString()} ${currency.to})`
+          )} (${total_mur.toLocaleString()} ${currency.to})`
         );
       } catch (error) {
         console.error(

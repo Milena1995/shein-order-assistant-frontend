@@ -6,17 +6,17 @@
       {
         "name": "Milena",
         "email": "mariemilenalaipoon1995@gmail.com",
-        "totalUsd": 9.43,
-        "totalMur": 377,
-        "exchangeRate": 40,
+        "total_usd": 9.43,
+        "total_mur": 377,
+        "exchange_rate": 40,
         "productCount": 2
       },
       {
         "name": "Sarah",
         "email": "mariemilenalaipoon1995@gmail.com",
-        "totalUsd": 9.43,
-        "totalMur": 377,
-        "exchangeRate": 40,
+        "total_usd": 9.43,
+        "total_mur": 377,
+        "exchange_rate": 40,
         "productCount": 2
       }
     ],
@@ -42,9 +42,9 @@
       {
         "name": "Milena",
         "email": "mariemilenalaipoon1995@gmail.com",
-        "totalUsd": 18.86,
-        "totalMur": 754,
-        "exchangeRate": 40,
+        "total_usd": 18.86,
+        "total_mur": 754,
+        "exchange_rate": 40,
         "productCount": 4
       }
     ],
@@ -64,9 +64,9 @@
       {
         "name": "Milena",
         "email": "mariemilenalaipoon1995@gmail.com",
-        "totalUsd": 9.43,
-        "totalMur": 377,
-        "exchangeRate": 40,
+        "total_usd": 9.43,
+        "total_mur": 377,
+        "exchange_rate": 40,
         "productCount": 2
       }
     ],
@@ -86,9 +86,9 @@
       {
         "name": "Milena",
         "email": "mariemilenalaipoon1995@gmail.com",
-        "totalUsd": 9.43,
-        "totalMur": 377,
-        "exchangeRate": 40,
+        "total_usd": 9.43,
+        "total_mur": 377,
+        "exchange_rate": 40,
         "productCount": 2
       }
     ],
@@ -97,7 +97,7 @@
         "client": "Milena",
         "email": "mariemilenalaipoon1995@gmail.com",
         "success": false,
-        "error": "Failed to send email: totalUSD is not defined"
+        "error": "Failed to send email: total_usd is not defined"
       }
     ]
   }

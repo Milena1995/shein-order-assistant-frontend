@@ -7,21 +7,74 @@ import {
   Trash2,
   Eye,
   Loader2,
+  Mail,
+  Check,
+  X,
 } from "lucide-react";
-import { OrderHistory as OrderHistoryType } from "../types";
+import { OrderHistoryRow } from "../types"; // Using the updated interface
 import apiService from "../services/api";
 
+interface GroupedOrder {
+  id: string;
+  timestamp: string;
+  clients: {
+    name: string;
+    email: string;
+    totalUsd: number;
+    totalMur: number;
+    exchangeRate: number;
+    productCount: number;
+  }[];
+  emailResults: {
+    client: string;
+    email: string;
+    success: boolean;
+    messageId?: string;
+  }[];
+}
+
 const OrderHistory: React.FC = () => {
-  const [orders, setOrders] = useState<OrderHistoryType[]>([]);
+  const [orders, setOrders] = useState<GroupedOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string>("");
-  const [selectedOrder, setSelectedOrder] = useState<OrderHistoryType | null>(
-    null
-  );
+  const [selectedOrder, setSelectedOrder] = useState<GroupedOrder | null>(null);
 
   useEffect(() => {
     loadOrderHistory();
   }, []);
+
+  const groupOrdersById = (orders: OrderHistoryRow[]): GroupedOrder[] => {
+    const grouped: Record<string, GroupedOrder> = {};
+
+    orders.forEach((order) => {
+      if (!grouped[order.id]) {
+        grouped[order.id] = {
+          id: order.id,
+          timestamp: order.timestamp,
+          clients: [],
+          emailResults: [],
+        };
+      }
+
+      grouped[order.id].clients.push({
+        name: order.name,
+        email: order.client_email, // Now matches the interface
+        totalUsd: order.total_usd,
+        totalMur: order.total_mur,
+        exchangeRate: order.exchange_rate,
+        productCount: order.product_count,
+      });
+
+      grouped[order.id].emailResults.push({
+        client: order.name,
+        email: order.client_email, // Now matches the interface
+        success: order.email_success === 1,
+        messageId: order.email_message_id || undefined,
+      });
+    });
+
+    return Object.values(grouped);
+  };
 
   const loadOrderHistory = async () => {
     try {
@@ -29,7 +82,8 @@ const OrderHistory: React.FC = () => {
       const response = await apiService.getOrderHistory();
 
       if (response.success) {
-        setOrders(response.orders);
+        const groupedOrders = groupOrdersById(response.orders);
+        setOrders(groupedOrders);
         setError("");
       } else {
         setError("Erreur lors du chargement de l'historique");
@@ -234,60 +288,83 @@ const OrderHistory: React.FC = () => {
                   <div>
                     <h4 className="font-medium text-gray-900 mb-2">Clients</h4>
                     <div className="space-y-2">
-                      {selectedOrder.clients.map((client, index) => (
-                        <div key={index} className="bg-gray-50 p-3 rounded-lg">
-                          <div className="flex justify-between items-start">
-                            <div>
-                              <p className="font-medium">{client.name}</p>
-                              <p className="text-sm text-gray-600">
-                                {client.email}
-                              </p>
-                              <p className="text-xs text-gray-500">
-                                {client.productCount} produits
-                              </p>
-                            </div>{" "}
-                            <div className="text-right">
-                              <p className="font-medium">
-                                ${client.totalUsd.toFixed(2)}
-                              </p>
-                              <p className="text-sm text-gray-600">
-                                Rs {client.totalMur.toLocaleString()}
-                              </p>
-                              <p className="text-xs text-gray-500">
-                                Rate: {client.exchangeRate} MUR/USD
-                              </p>
+                      {selectedOrder.clients.map((client, index) => {
+                        const emailResult = selectedOrder.emailResults[index];
+                        return (
+                          <div
+                            key={index}
+                            className="bg-gray-50 p-3 rounded-lg"
+                          >
+                            <div className="flex justify-between items-start">
+                              <div>
+                                <p className="font-medium">{client.name}</p>
+                                <p className="text-sm text-gray-600">
+                                  {client.email}
+                                </p>
+                                <p className="text-xs text-gray-500">
+                                  {client.productCount} produits
+                                </p>
+                              </div>
+                              <div className="text-right">
+                                <p className="font-medium">
+                                  ${client.totalUsd.toFixed(2)}
+                                </p>
+                                <p className="text-sm text-gray-600">
+                                  Rs {client.totalMur.toLocaleString()}
+                                </p>
+                                <div className="flex items-center justify-end mt-1">
+                                  {emailResult.success ? (
+                                    <Check className="h-4 w-4 text-green-500" />
+                                  ) : (
+                                    <X className="h-4 w-4 text-red-500" />
+                                  )}
+                                  <span
+                                    className={`ml-1 text-xs ${
+                                      emailResult.success
+                                        ? "text-green-600"
+                                        : "text-red-600"
+                                    }`}
+                                  >
+                                    {emailResult.success ? "Envoyé" : "Échec"}
+                                  </span>
+                                </div>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
 
                   <div>
                     <h4 className="font-medium text-gray-900 mb-2">
-                      Résultats Email
+                      Résumé Email
                     </h4>
-                    <div className="space-y-2">
-                      {selectedOrder.emailResults.map((result, index) => (
-                        <div
-                          key={index}
-                          className={`flex items-center space-x-2 p-2 rounded text-sm ${
-                            result.success
-                              ? "bg-green-50 text-green-700"
-                              : "bg-red-50 text-red-700"
-                          }`}
-                        >
-                          {result.success ? (
-                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          ) : (
-                            <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                          )}
-                          <span className="flex-1">{result.client}</span>
-                          <span className="text-xs">
-                            {result.success ? "Envoyé" : "Échec"}
-                          </span>
-                        </div>
-                      ))}
+                    <div className="grid grid-cols-3 gap-4 text-center bg-gray-50 p-4 rounded-lg">
+                      <div>
+                        <p className="text-2xl font-bold text-gray-900">
+                          {selectedOrder.emailResults.length}
+                        </p>
+                        <p className="text-xs text-gray-500">Total</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-green-600">
+                          {
+                            selectedOrder.emailResults.filter((r) => r.success)
+                              .length
+                          }
+                        </p>
+                        <p className="text-xs text-gray-500">Envoyés</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-red-600">
+                          {
+                            selectedOrder.emailResults.filter((r) => !r.success)
+                              .length
+                          }
+                        </p>
+                        <p className="text-xs text-gray-500">Échecs</p>
+                      </div>
                     </div>
                   </div>
                 </div>

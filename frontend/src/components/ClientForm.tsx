@@ -26,7 +26,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
   setIsLoading,
 }) => {
   const [error, setError] = useState<string>("");
-  const [exchangeRate, setExchangeRate] = useState<number>(40); // USD to MUR default rate
+  const [exchange_rate, setexchange_rate] = useState<number>(40); // USD to MUR default rate
   const [orderDate, setOrderDate] = useState<string>(
     new Date().toISOString().split("T")[0]
   );
@@ -102,7 +102,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
       return "Veuillez ajouter au moins un client";
     }
 
-    if (!exchangeRate || exchangeRate <= 0) {
+    if (!exchange_rate || exchange_rate <= 0) {
       return "Le taux de change doit être supérieur à 0";
     }
 
@@ -139,7 +139,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
     try {
       const requestData = {
         clients,
-        exchangeRate,
+        exchange_rate,
         orderDate,
         currency: {
           from: fromCurrency,
@@ -240,8 +240,10 @@ const ClientForm: React.FC<ClientFormProps> = ({
             <input
               type="number"
               step="0.01"
-              value={exchangeRate}
-              onChange={(e) => setExchangeRate(parseFloat(e.target.value) || 0)}
+              value={exchange_rate}
+              onChange={(e) =>
+                setexchange_rate(parseFloat(e.target.value) || 0)
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               placeholder="40.00"
               min="0.01"

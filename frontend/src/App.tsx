@@ -17,8 +17,6 @@ function App() {
     { id: "history", label: "Historique", icon: History },
   ];
 
-  console.log({ results });
-
   return (
     <div className="min-h-screen w-full bg-gray-50">
       {/* Header */}
@@ -41,9 +39,8 @@ function App() {
           </div>
         </div>
       </header>
-
-      {/* Navigation Tabs */}
-      <nav className="bg-white border-b w-full">
+      {/* Navigation Tabs */}+{" "}
+      <nav className="bg-white border-b w-full mt-[64px]">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex space-x-8">
             {tabs.map((tab) => {
@@ -66,9 +63,8 @@ function App() {
           </div>
         </div>
       </nav>
-
       {/* Main Content */}
-      <main className="w-full px-4 sm:px-6 lg:px-8 py-8 pt-20">
+      <main className="w-full px-4 sm:px-6 lg:px-8 py-8 pt-[112px]">
         {activeTab === "form" ? (
           <div className="space-y-8">
             {/* Client Form */}

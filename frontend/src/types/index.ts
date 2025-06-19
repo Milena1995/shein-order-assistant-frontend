@@ -1,3 +1,5 @@
+// Updated interfaces to match your database structure and component usage
+
 export interface Client {
   id: string;
   name: string;
@@ -37,15 +39,24 @@ export interface EmailResult {
   error?: string;
 }
 
-export interface OrderHistory {
+// This represents a single row from your database
+export interface OrderHistoryRow {
   id: string;
   timestamp: string;
-  orderDate: string;
-  exchangeRate: number;
-  currency: {
-    from: string;
-    to: string;
-  };
+  name: string;
+  client_email: string; // Note: using client_email to match your component
+  total_usd: number;
+  total_mur: number;
+  exchange_rate: number;
+  product_count: number;
+  email_success: number;
+  email_message_id?: string;
+}
+
+// This represents the grouped structure your component creates
+export interface GroupedOrder {
+  id: string;
+  timestamp: string;
   clients: {
     name: string;
     email: string;
@@ -54,5 +65,13 @@ export interface OrderHistory {
     exchangeRate: number;
     productCount: number;
   }[];
-  emailResults: EmailResult[];
+  emailResults: {
+    client: string;
+    email: string;
+    success: boolean;
+    messageId?: string;
+  }[];
 }
+
+// If you want to keep the OrderHistory name, use this instead:
+export type OrderHistory = OrderHistoryRow;

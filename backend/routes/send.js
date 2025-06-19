@@ -1,12 +1,9 @@
 import express from "express";
 import { EmailService } from "../services/emailer.js";
-import { fileURLToPath } from "url";
-import { dirname, join } from "path";
-import fs from "fs/promises";
+import { initializeDatabase, dbOperations } from "../services/database.js";
 
 const router = express.Router();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const db = await initializeDatabase();
 
 router.post("/", async (req, res) => {
   try {
@@ -21,59 +18,40 @@ router.post("/", async (req, res) => {
     console.log(`📧 Sending emails to ${selectedClients.length} clients...`);
 
     const emailService = new EmailService();
-
-    // Verify email connection first
     const isConnected = await emailService.verifyConnection();
     if (!isConnected) {
       return res.status(500).json({
         success: false,
-        error:
-          "Email service not configured properly. Please check your email settings.",
+        error: "Email service not configured properly",
       });
     }
 
-    // Send emails
     const emailResults = await emailService.sendBulkEmails(selectedClients);
 
-    // Save to order history
+    // Save to database
     try {
-      const ordersFile = join(__dirname, "..", "data", "orders.json");
-      const existingOrders = JSON.parse(await fs.readFile(ordersFile, "utf-8"));
-
       const newOrder = {
         id: Date.now().toString(),
         timestamp: new Date().toISOString(),
         clients: selectedClients.map((client) => ({
           name: client.name,
           email: client.email,
-          totalUsd: client.totalUsd || 0,
-          totalMur: client.totalMur || 0,
-          exchangeRate: client.exchangeRate,
+          total_usd: client.total_usd || 0,
+          total_mur: client.total_mur || 0,
+          exchange_rate: client.exchange_rate,
           productCount: client.products?.length || 0,
         })),
         emailResults: emailResults,
       };
 
-      existingOrders.unshift(newOrder); // Add to beginning
-
-      // Keep only last 100 orders
-      if (existingOrders.length > 100) {
-        existingOrders.splice(100);
-      }
-
-      await fs.writeFile(ordersFile, JSON.stringify(existingOrders, null, 2));
-      console.log("💾 Order saved to history");
+      await dbOperations.addOrder(db, newOrder);
+      console.log("💾 Order saved to database");
     } catch (error) {
-      console.error("⚠️ Failed to save order history:", error.message);
-      // Don't fail the request if history saving fails
+      console.error("⚠️ Failed to save order to database:", error.message);
     }
 
     const successCount = emailResults.filter((r) => r.success).length;
     const failureCount = emailResults.filter((r) => !r.success).length;
-
-    console.log(
-      `📊 Email results: ${successCount} sent, ${failureCount} failed`
-    );
 
     res.json({
       success: true,
@@ -87,7 +65,6 @@ router.post("/", async (req, res) => {
     });
   } catch (error) {
     console.error("❌ Send route error:", error);
-
     res.status(500).json({
       success: false,
       error: "Internal server error",

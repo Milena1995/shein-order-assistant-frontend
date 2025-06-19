@@ -10,11 +10,11 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
   const successfulResults = results.filter((r) => r.success && r.data);
   const failedResults = results.filter((r) => !r.success);
 
-  const totalUsd = successfulResults.reduce(
+  const total_usd = successfulResults.reduce(
     (sum, r) => sum + (r.data?.totalUsd || 0),
     0
   );
-  const totalMur = successfulResults.reduce(
+  const total_mur = successfulResults.reduce(
     (sum, r) => sum + (r.data?.totalMur || 0),
     0
   );
@@ -58,7 +58,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
             </span>
           </div>
           <p className="text-2xl font-bold text-green-900">
-            ${totalUsd.toFixed(2)}
+            ${total_usd.toFixed(2)}
           </p>
         </div>
 
@@ -70,7 +70,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
             </span>
           </div>
           <p className="text-2xl font-bold text-yellow-900">
-            Rs {totalMur.toLocaleString()}
+            Rs {total_mur.toLocaleString()}
           </p>
         </div>
       </div>
