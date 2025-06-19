@@ -68,7 +68,7 @@ ${productList}
               <strong>Taux de change :</strong> ${exchangeRate} USD/MUR
             </p>
             <p style="margin: 5px 0; color: #2d5a2d; font-size: 18px;">
-              <strong>Total en FCFA :</strong> ${totalMur.toLocaleString()} MUR
+              <strong> Total :</strong> ${totalMur.toLocaleString()} MUR
             </p>
           </div>
 
@@ -92,7 +92,7 @@ ${productList}
 Récapitulatif des prix :
 - Total en USD : $${totalUsd.toFixed(2)}
 - Taux de change : ${exchangeRate} USD/MUR
-- Total en FCFA : ${totalMur.toLocaleString()} MUR
+- Total : ${totalMur.toLocaleString()} MUR
 
 Merci pour votre confiance !
       `,

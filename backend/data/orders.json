@@ -1,5 +1,63 @@
 [
   {
+    "id": "1750356820196",
+    "timestamp": "2025-06-19T18:13:40.196Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalMur": 377,
+        "exchangeRate": 40,
+        "productCount": 2
+      },
+      {
+        "name": "Sarah",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 9.43,
+        "totalMur": 377,
+        "exchangeRate": 40,
+        "productCount": 2
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<dbbee86c-62fa-af0d-3d3f-a42aad1fc6bc@gmail.com>"
+      },
+      {
+        "client": "Sarah",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<778b2fb5-cede-e9fc-3409-452701da6ce2@gmail.com>"
+      }
+    ]
+  },
+  {
+    "id": "1750356612671",
+    "timestamp": "2025-06-19T18:10:12.671Z",
+    "clients": [
+      {
+        "name": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "totalUsd": 18.86,
+        "totalMur": 754,
+        "exchangeRate": 40,
+        "productCount": 4
+      }
+    ],
+    "emailResults": [
+      {
+        "client": "Milena",
+        "email": "mariemilenalaipoon1995@gmail.com",
+        "success": true,
+        "messageId": "<32b0ce0a-49e2-8adb-0d5c-47a4be14c436@gmail.com>"
+      }
+    ]
+  },
+  {
     "id": "1750354292717",
     "timestamp": "2025-06-19T17:31:32.717Z",
     "clients": [

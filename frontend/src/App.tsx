@@ -22,7 +22,7 @@ function App() {
   return (
     <div className="min-h-screen w-full bg-gray-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b w-full">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b w-full">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
@@ -68,7 +68,7 @@ function App() {
       </nav>
 
       {/* Main Content */}
-      <main className="w-full px-4 sm:px-6 lg:px-8 py-8">
+      <main className="w-full px-4 sm:px-6 lg:px-8 py-8 pt-20">
         {activeTab === "form" ? (
           <div className="space-y-8">
             {/* Client Form */}
