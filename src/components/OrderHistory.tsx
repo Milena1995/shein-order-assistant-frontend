@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   History,
   Calendar,
@@ -7,7 +7,6 @@ import {
   Trash2,
   Eye,
   Loader2,
-  Mail,
   Check,
   X,
 } from "lucide-react";
@@ -33,7 +32,7 @@ interface GroupedOrder {
   }[];
 }
 
-const OrderHistory: React.FC = () => {
+const OrderHistory = () => {
   const [orders, setOrders] = useState<GroupedOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string>("");

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ShoppingCart, History, LogOut } from "lucide-react";
 import ClientForm from "./components/ClientForm";
 import ResultsDisplay from "./components/ResultsDisplay";

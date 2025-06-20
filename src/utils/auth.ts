@@ -68,7 +68,7 @@ export const authenticate = async (code: string): Promise<boolean> => {
  * @deprecated Use the async authenticate function instead
  * NOTE: This fallback should be removed in production
  */
-export const authenticateSync = (code: string): boolean => {
+export const authenticateSync = (_code: string): boolean => {
   // This is a development fallback only - real validation is server-side
   // In production, remove this function entirely
   console.warn(

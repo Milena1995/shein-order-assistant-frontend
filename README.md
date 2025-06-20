@@ -1,265 +1,335 @@
-# 🛍️ Shein Order Assistant
+# 🛍️ Shein Order Assistant - Frontend
 
-A full-stack web application that helps manage Shein orders for clients by scraping cart data, calculating totals in multiple currencies, and sending personalized emails.
+A modern React frontend application for managing Shein orders for clients. This application provides an intuitive interface for processing cart data, calculating currency conversions, and managing order history.
 
 ## ✨ Features
 
-- **Simple Security**: 4-character code protection for application access
-- **Client Management**: Add multiple clients with their information and Shein cart links
-- **Smart Scraping**: Automatically extract product data from Shein cart URLs using Playwright
-- **Currency Conversion**: Calculate totals in EUR and convert to FCFA using custom exchange rates
-- **Email Automation**: Send personalized emails to clients with order summaries
-- **Order History**: Track and manage past orders with detailed records
-- **Session Management**: Secure 24-hour sessions with automatic logout
-- **Responsive Design**: Modern UI built with React, TypeScript, and TailwindCSS
+- **🔐 Secure Authentication**: 4-character code protection with 24-hour sessions
+- **👥 Client Management**: Add and manage multiple clients with their information
+- **🛒 Cart Processing**: Interface for processing Shein cart data and calculations
+- **💱 Currency Display**: View totals in USD and converted amounts in MUR
+- **📧 Email Management**: Send personalized order summaries to clients
+- **📊 Order History**: Track and view detailed order records
+- **📱 Responsive Design**: Modern UI that works on all devices
+- **⚡ Real-time Updates**: Live status updates and notifications
 
 ## 🏗️ Tech Stack
 
-### Frontend
-- **React 18** with TypeScript
-- **Vite** for fast development
-- **TailwindCSS** for styling
-- **Lucide React** for icons
-- **Axios** for API calls
-
-### Backend
-- **Node.js** with Express
-- **Playwright** for web scraping
-- **Nodemailer** for email sending
-- **JSON file storage** for order history
-- **CORS** enabled for frontend communication
+- **React 18** with TypeScript for type safety
+- **Vite** for fast development and optimized builds
+- **TailwindCSS** for modern, responsive styling
+- **Lucide React** for beautiful icons
+- **Axios** for API communication
+- **ESLint** for code quality
 
 ## 📋 Prerequisites
 
-- Node.js 18+ installed
-- Gmail account for email sending (with App Password)
-- Modern web browser
+- **Node.js 18+** installed on your system
+- **Backend API** running (separate repository)
+- Modern web browser (Chrome, Firefox, Safari, Edge)
 
 ## 🚀 Quick Start
 
-### 1. Clone and Setup
+### 1. Installation
 
 ```bash
-# Navigate to project directory
-cd cart_assistant
+# Clone the repository
+git clone <repository-url>
+cd shein_assistant_frontend
 
-# Install backend dependencies
-cd backend
-npm install
-
-# Install frontend dependencies
-cd ../frontend
+# Install dependencies
 npm install
 ```
 
-### 2. Configure Email Settings
+### 2. Environment Configuration
 
-```bash
-# In backend directory, copy environment file
-cp .env.example .env
-```
-
-Edit `backend/.env` with your email settings:
+Create a `.env.local` file in the root directory:
 
 ```env
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-gmail-app-password
-EMAIL_FROM=your-email@gmail.com
-PORT=3001
-NODE_ENV=development
+# API Base URL - Update this to point to your backend
+VITE_API_BASE_URL=http://localhost:3001/api
+
+# For production deployment:
+# VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
 ```
 
-**Setting up Gmail App Password:**
-1. Go to Google Account settings
-2. Enable 2-Factor Authentication
-3. Generate an App Password for "Mail"
-4. Use this password in the `.env` file
-
-### 3. Install Playwright Browsers
+### 3. Development
 
 ```bash
-# In backend directory
-npx playwright install
-```
-
-### 4. Start the Application
-
-**Terminal 1 - Backend:**
-```bash
-cd backend
+# Start development server
 npm run dev
+
+# The application will be available at:
+# http://localhost:3000
 ```
 
-**Terminal 2 - Frontend:**
+### 4. Building for Production
+
 ```bash
-cd frontend
-npm run dev
+# Build the application
+npm run build
+
+# Preview the production build
+npm run preview
+
+# The built files will be in the 'dist' directory
 ```
 
-The application will be available at:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:3001
+## 🔧 Available Scripts
 
-## 🔐 Security
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint for code quality checks |
+| `npm run serve` | Serve production build using serve |
 
-The application includes a simple security page that requires a 4-character code to access the main application.
+## 🔐 Authentication & Security
 
-### Security Setup Required
-- **Setup**: Run `./setup-security.sh` to configure your security code
-- **Storage**: Code stored securely in backend environment variables (NOT in source code)
-- **Session Duration**: 24 hours
-- **Validation**: Server-side authentication only
-- **Auto-logout**: Sessions expire automatically
+### How Authentication Works
+1. **Security Code Entry**: Users enter a 4-character code on the security page
+2. **Server Validation**: Code is validated against the backend API
+3. **Session Management**: Valid sessions last 24 hours
+4. **Auto-logout**: Sessions expire automatically for security
 
-### First Time Access
-1. **Setup Security**: Run `./setup-security.sh` to set your 4-character code
-2. **Start Servers**: Backend and frontend must be running
-3. **Visit Application**: Go to http://localhost:3000
-4. **Enter Your Code**: Use the 4-character code you set during setup
-5. **Access Granted**: Your session will remain active for 24 hours
+### Security Features
+- ✅ Server-side validation only
+- ✅ No security code stored in frontend
+- ✅ Automatic session expiration
+- ✅ Secure session storage
+- ✅ Manual logout option
 
-### Logout
-- Click the logout button (🚪) in the top-right corner to end your session
-- Sessions automatically expire after 24 hours
+## 📖 User Guide
 
-### Customizing the Security Code
+### 1. Getting Started
+1. **Access the Application**: Navigate to the frontend URL
+2. **Enter Security Code**: Input your 4-character access code
+3. **Main Dashboard**: Access the order management interface
 
-**Method 1: Re-run Setup Script (Recommended)**
+### 2. Managing Clients
+- **Add Client**: Click "Ajouter Client" to add new clients
+- **Client Information**: Enter name, email, and exchange rate
+- **Cart Links**: Add multiple Shein cart URLs per client
+- **Remove Client**: Use the minus button to remove clients
+
+### 3. Processing Orders
+- **Generate Totals**: Click "Générer les Totaux" to process all carts
+- **View Results**: See processed data with USD and MUR amounts
+- **Product Details**: Expand to view individual products
+- **Error Handling**: Failed processes are clearly marked
+
+### 4. Email Management
+- **Select Clients**: Choose which clients to send emails to
+- **Send Emails**: Click "Envoyer les Emails" to send summaries
+- **Track Status**: Monitor email delivery in real-time
+- **View Results**: See successful and failed email attempts
+
+### 5. Order History
+- **View Orders**: Switch to "Historique" tab
+- **Order Details**: Click on orders to see full details
+- **Client Information**: View all client data for each order
+- **Email Status**: See which emails were sent successfully
+- **Delete Orders**: Remove old orders when needed
+
+## 🎨 UI Components
+
+### Main Components
+- **SecurityPage**: Authentication interface
+- **ClientForm**: Client management and cart input
+- **ResultsDisplay**: Order processing results
+- **EmailSection**: Email management interface
+- **OrderHistory**: Historical order data
+
+### Design System
+- **Colors**: Primary red theme with semantic colors
+- **Typography**: Clean, readable font hierarchy
+- **Spacing**: Consistent spacing using Tailwind utilities
+- **Icons**: Lucide React icons for consistency
+- **Responsive**: Mobile-first responsive design
+
+## 🔌 API Integration
+
+### API Endpoints Used
+```typescript
+// Authentication
+POST /api/auth/validate
+
+// Order Processing
+POST /api/generate
+
+// Email Management
+POST /api/send
+
+// Order History
+GET /api/history
+GET /api/history/:id
+DELETE /api/history/:id
+
+// Health Check
+GET /api/health
+```
+
+### Error Handling
+- **Network Errors**: Graceful handling of connection issues
+- **API Errors**: Clear error messages for users
+- **Validation**: Client-side validation before API calls
+- **Retry Logic**: Automatic retries for failed requests
+
+## 🚀 Deployment
+
+### Free Hosting Options
+
+#### Vercel (Recommended)
 ```bash
-./setup-security.sh
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
+
+# Set environment variables in Vercel dashboard:
+# VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
 ```
 
-**Method 2: Manual Edit**
+#### Netlify
 ```bash
-# Edit backend/.env
-SECURITY_CODE=YOUR_NEW_CODE
+# Build the project
+npm run build
+
+# Deploy dist folder to Netlify
+# Set environment variable:
+# VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
 ```
 
-> **Security**: Your code is stored securely in environment variables and validated server-side. The code is NEVER visible in source code or git repository and can be different for each environment.
+#### GitHub Pages
+```bash
+# Install gh-pages
+npm install --save-dev gh-pages
 
-## 📖 How to Use
+# Add to package.json scripts:
+# "deploy": "gh-pages -d dist"
 
-### 1. Add Clients
-- Click "Ajouter Client" to add a new client
-- Fill in: Name, Email, Exchange Rate (FCFA/EUR), and Shein cart links
-- You can add multiple cart links per client
-- Add as many clients as needed
-
-### 2. Generate Order Summaries
-- Click "Générer les Totaux" to scrape all cart data
-- The system will extract products and calculate totals
-- Results show EUR amounts and FCFA conversions
-
-### 3. Send Emails
-- Select which clients to send emails to
-- Click "Envoyer les Emails" to send personalized summaries
-- Track email delivery status in real-time
-
-### 4. View History
-- Switch to "Historique" tab to see past orders
-- View detailed information about previous transactions
-- Delete old orders if needed
-
-## 🔧 API Endpoints
-
-### Backend Routes
-
-- `GET /api/health` - Health check
-- `POST /api/auth/validate` - Validate security code (returns session info)
-- `POST /api/generate` - Process client carts and generate summaries
-- `POST /api/send` - Send emails to selected clients
-- `GET /api/history` - Get order history
-- `GET /api/history/:id` - Get specific order details
-- `DELETE /api/history/:id` - Delete an order
-
-## 📁 Project Structure
-
+# Build and deploy
+npm run build
+npm run deploy
 ```
-cart_assistant/
-├── backend/
-│   ├── index.js              # Express server
-│   ├── routes/               # API routes
-│   │   ├── generate.js       # Cart processing
-│   │   ├── send.js          # Email sending
-│   │   └── history.js       # Order history
-│   ├── services/            # Business logic
-│   │   ├── scraper.js       # Playwright scraping
-│   │   └── emailer.js       # Email service
-│   └── data/
-│       └── orders.json      # Order storage
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # React components
-│   │   ├── services/        # API service
-│   │   ├── types/          # TypeScript types
-│   │   └── App.tsx         # Main app
-│   └── public/
-│
-└── README.md
+
+### Render.com
+The project includes a `render.yaml` file for easy deployment:
+
+```yaml
+services:
+  - type: web
+    name: shein-assistant-frontend
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_API_BASE_URL
+        value: "https://your-backend-url.onrender.com/api"
 ```
 
 ## 🛠️ Development
 
-### Backend Development
-```bash
-cd backend
-npm run dev  # Uses nodemon for auto-restart
+### Project Structure
+```
+src/
+├── components/          # React components
+│   ├── ClientForm.tsx   # Client management
+│   ├── EmailSection.tsx # Email interface
+│   ├── OrderHistory.tsx # Order history
+│   ├── ResultsDisplay.tsx # Results display
+│   └── SecurityPage.tsx # Authentication
+├── services/           # API services
+│   └── api.ts         # API client
+├── types/             # TypeScript types
+│   └── index.ts       # Type definitions
+├── utils/             # Utility functions
+│   ├── auth.ts        # Authentication utilities
+│   └── __tests__/     # Unit tests
+├── App.tsx            # Main application
+├── main.tsx           # Application entry point
+└── index.css          # Global styles
 ```
 
-### Frontend Development
-```bash
-cd frontend
-npm run dev  # Vite dev server with hot reload
-```
+### Code Quality
+- **TypeScript**: Full type safety
+- **ESLint**: Code quality enforcement
+- **Prettier**: Code formatting (via ESLint)
+- **Modern React**: Hooks and functional components
+- **Clean Architecture**: Separation of concerns
 
-### Building for Production
+### Testing
 ```bash
-# Frontend
-cd frontend
-npm run build
-
-# Backend (no build needed, runs directly)
-cd backend
-npm start
+# Run authentication tests (development)
+# Tests are available in src/utils/__tests__/
 ```
 
 ## 🔍 Troubleshooting
 
 ### Common Issues
 
-1. **Scraping Fails**
-   - Check if Shein cart URLs are valid and accessible
-   - Ensure Playwright browsers are installed: `npx playwright install`
-   - Some cart URLs might require authentication
+#### Build Errors
+```bash
+# Clear node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
 
-2. **Email Not Sending**
-   - Verify Gmail App Password is correct
-   - Check that 2FA is enabled on Gmail account
-   - Ensure EMAIL_USER and EMAIL_PASS are set in .env
+# Clear Vite cache
+rm -rf node_modules/.vite
+```
 
-3. **CORS Errors**
-   - Make sure backend is running on port 3001
-   - Frontend proxy is configured in vite.config.ts
+#### API Connection Issues
+- ✅ Verify backend is running
+- ✅ Check VITE_API_BASE_URL in .env.local
+- ✅ Ensure CORS is configured on backend
+- ✅ Check browser network tab for errors
 
-4. **Port Conflicts**
-   - Change ports in .env (backend) and vite.config.ts (frontend)
-   - Default: Frontend (3000), Backend (3001)
+#### Authentication Problems
+- ✅ Verify security code with backend admin
+- ✅ Check browser localStorage for session data
+- ✅ Try clearing browser cache and cookies
+- ✅ Ensure backend authentication endpoint is working
 
-## 🚀 Deployment
+#### Styling Issues
+```bash
+# Rebuild Tailwind CSS
+npm run build
 
-### Backend Deployment (Railway/Render)
-1. Push code to GitHub
-2. Connect repository to Railway/Render
-3. Set environment variables
-4. Deploy
+# Check for conflicting CSS
+# Verify Tailwind classes are correct
+```
 
-### Frontend Deployment (Vercel)
-1. Push code to GitHub
-2. Connect repository to Vercel
-3. Set build command: `npm run build`
-4. Set output directory: `dist`
-5. Update API_URL environment variable
+## 📱 Browser Support
+
+- **Chrome**: ✅ Latest 2 versions
+- **Firefox**: ✅ Latest 2 versions
+- **Safari**: ✅ Latest 2 versions
+- **Edge**: ✅ Latest 2 versions
+- **Mobile**: ✅ iOS Safari, Chrome Mobile
+
+## � Updates & Maintenance
+
+### Updating Dependencies
+```bash
+# Check for updates
+npm outdated
+
+# Update all dependencies
+npm update
+
+# Update specific package
+npm install package-name@latest
+```
+
+### Performance Optimization
+- **Code Splitting**: Automatic with Vite
+- **Tree Shaking**: Dead code elimination
+- **Asset Optimization**: Image and CSS optimization
+- **Caching**: Browser caching for static assets
 
 ## 📝 License
 
@@ -269,6 +339,15 @@ This project is for personal use. Feel free to modify and adapt for your needs.
 
 This is a personal project, but suggestions and improvements are welcome!
 
+### Development Guidelines
+1. **Code Style**: Follow existing patterns
+2. **TypeScript**: Maintain type safety
+3. **Components**: Keep components focused and reusable
+4. **Testing**: Add tests for new features
+5. **Documentation**: Update README for changes
+
 ---
 
-**Built with ❤️ for efficient Shein order management**
+**Built with ❤️ using modern React and TypeScript**
+
+> **Note**: This is the frontend application only. You'll need the corresponding backend API for full functionality.

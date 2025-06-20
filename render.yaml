@@ -1,20 +1,11 @@
 services:
   - type: web
-    name: shein-backend
+    name: shein-assistant-frontend
     env: node
-    rootDir: backend
-    buildCommand: npm install && npx playwright install --with-deps
-    startCommand: npm start
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
     envVars:
       - key: NODE_ENV
         value: production
-
-  - type: web
-    name: shein-frontend
-    env: node
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    startCommand: npx serve -s dist -l 4173
-    envVars:
-      - key: PORT
-        value: "4173"
+      - key: VITE_API_BASE_URL
+        value: "https://your-backend-url.onrender.com/api"

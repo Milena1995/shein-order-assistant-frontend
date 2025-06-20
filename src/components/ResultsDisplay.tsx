@@ -1,12 +1,11 @@
-import React from "react";
-import { CheckCircle, XCircle, Package, Euro, DollarSign } from "lucide-react";
+import { CheckCircle, XCircle, Package, DollarSign } from "lucide-react";
 import { ProcessedClient } from "../types";
 
 interface ResultsDisplayProps {
   results: ProcessedClient[];
 }
 
-const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
+const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
   const successfulResults = results.filter((r) => r.success && r.data);
   const failedResults = results.filter((r) => !r.success);
 
