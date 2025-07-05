@@ -38,7 +38,6 @@ export const isAuthenticated = (): boolean => {
 /**
  * Authenticate user with the provided code (async version using backend)
  */
-// Change the authenticate function to:
 export const authenticate = async (code: string): Promise<boolean> => {
   try {
     const response = await axios.post(
@@ -47,7 +46,18 @@ export const authenticate = async (code: string): Promise<boolean> => {
       }/api/auth/validate`,
       { code }
     );
-    return response.data.success;
+
+    if (response.data.success) {
+      // Save authentication state
+      const authState: AuthState = {
+        isAuthenticated: true,
+        timestamp: Date.now(),
+      };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(authState));
+      return true;
+    }
+
+    return false;
   } catch (error) {
     console.error("Authentication error:", error);
     return false;

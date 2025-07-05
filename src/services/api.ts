@@ -24,7 +24,7 @@ export const apiService = {
     message: string;
     results: ProcessedClient[];
   }> {
-    const response = await api.post("/generate", requestData);
+    const response = await api.post("/api/generate", requestData);
     return response.data;
   },
 
@@ -39,7 +39,7 @@ export const apiService = {
       failed: number;
     };
   }> {
-    const response = await api.post("/send", { selectedClients });
+    const response = await api.post("/api/send", { selectedClients });
     return response.data;
   },
 
@@ -48,7 +48,7 @@ export const apiService = {
     success: boolean;
     orders: OrderHistory[];
   }> {
-    const response = await api.get("/history");
+    const response = await api.get("/api/history");
     return response.data;
   },
 
@@ -57,7 +57,7 @@ export const apiService = {
     success: boolean;
     order: OrderHistory;
   }> {
-    const response = await api.get(`/history/${id}`);
+    const response = await api.get(`/api/history/${id}`);
     return response.data;
   },
 
@@ -66,7 +66,7 @@ export const apiService = {
     success: boolean;
     message: string;
   }> {
-    const response = await api.delete(`/history/${id}`);
+    const response = await api.delete(`/api/history/${id}`);
     return response.data;
   },
 
@@ -75,7 +75,16 @@ export const apiService = {
     status: string;
     message: string;
   }> {
-    const response = await api.get("/health");
+    const response = await api.get("/api/health");
+    return response.data;
+  },
+
+  // Authentication
+  async validateAuth(code: string): Promise<{
+    success: boolean;
+    message: string;
+  }> {
+    const response = await api.post("/api/auth/validate", { code });
     return response.data;
   },
 };
