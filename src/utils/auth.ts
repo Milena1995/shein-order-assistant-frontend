@@ -2,9 +2,6 @@
 import axios from "axios";
 
 const AUTH_KEY = "cart_assistant_auth";
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3001/api";
-
 export interface AuthState {
   isAuthenticated: boolean;
   timestamp: number;
@@ -41,22 +38,16 @@ export const isAuthenticated = (): boolean => {
 /**
  * Authenticate user with the provided code (async version using backend)
  */
+// Change the authenticate function to:
 export const authenticate = async (code: string): Promise<boolean> => {
   try {
-    const response = await axios.post(`${API_BASE_URL}/auth/validate`, {
-      code,
-    });
-
-    if (response.data.success) {
-      const authState: AuthState = {
-        isAuthenticated: true,
-        timestamp: Date.now(),
-      };
-
-      localStorage.setItem(AUTH_KEY, JSON.stringify(authState));
-      return true;
-    }
-    return false;
+    const response = await axios.post(
+      `${
+        import.meta.env.VITE_API_BASE_URL || "http://localhost:3001"
+      }/api/auth/validate`,
+      { code }
+    );
+    return response.data.success;
   } catch (error) {
     console.error("Authentication error:", error);
     return false;
