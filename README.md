@@ -45,13 +45,21 @@ npm install
 
 Create a `.env.local` file in the root directory:
 
-```env
-# API Base URL - Update this to point to your backend
-VITE_API_BASE_URL=http://localhost:3001/api
+The application uses environment-specific configuration files:
 
-# For production deployment:
-# VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
+**Development (`.env`):**
+```env
+# Development environment configuration
+VITE_API_BASE_URL=http://localhost:3001
 ```
+
+**Production (`.env.production`):**
+```env
+# Production environment configuration
+VITE_API_BASE_URL=https://shein-assistant-backend.onrender.com
+```
+
+Vite automatically loads the correct environment file based on the build mode.
 
 ### 3. Development
 
@@ -188,8 +196,8 @@ npm i -g vercel
 # Deploy
 vercel
 
-# Set environment variables in Vercel dashboard:
-# VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
+# Environment variables are automatically loaded from .env.production
+# No manual configuration needed for production deployment
 ```
 
 #### Netlify
@@ -198,8 +206,8 @@ vercel
 npm run build
 
 # Deploy dist folder to Netlify
-# Set environment variable:
-# VITE_API_BASE_URL=https://your-backend-url.onrender.com/api
+# Environment variables are automatically loaded from .env.production
+# No manual configuration needed for production deployment
 ```
 
 #### GitHub Pages
