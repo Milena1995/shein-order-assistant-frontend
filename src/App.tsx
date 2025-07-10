@@ -109,7 +109,9 @@ function App() {
             />
 
             {/* Results Display */}
-            {results.length > 0 && <ResultsDisplay results={results} />}
+            {results.length > 0 && (
+              <ResultsDisplay results={results} setResults={setResults} />
+            )}
 
             {/* Email Section */}
             {results.some((r) => r.success) && (

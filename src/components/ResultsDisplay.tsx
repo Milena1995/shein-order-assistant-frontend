@@ -3,9 +3,10 @@ import { ProcessedClient } from "../types";
 
 interface ResultsDisplayProps {
   results: ProcessedClient[];
+  setResults: (results: ProcessedClient[]) => void;
 }
 
-const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
+const ResultsDisplay = ({ results, setResults }: ResultsDisplayProps) => {
   const successfulResults = results.filter((r) => r.success && r.data);
   const failedResults = results.filter((r) => !r.success);
 
@@ -138,30 +139,72 @@ const ResultsDisplay = ({ results }: ResultsDisplayProps) => {
                         Voir les produits ({result.data.products.length})
                       </summary>
                       <div className="mt-2 space-y-3">
-                        {result.data.products.map((product, productIndex) => (
-                          <div
-                            key={productIndex}
-                            className="bg-white p-4 rounded-md border border-gray-200 shadow-sm"
-                          >
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                              <div className="col-span-2">
-                                <p className="font-medium text-gray-800 mb-2">
-                                  {product.name}
-                                </p>
-                              </div>
-                              <div className="flex flex-col md:items-end">
-                                <div className="flex space-x-3 mb-1">
-                                  <span className="bg-blue-50 px-3 py-1 rounded-full text-blue-700 font-medium">
-                                    Qté: {product.quantity}
-                                  </span>
-                                  <span className="bg-green-50 px-3 py-1 rounded-full text-green-700 font-medium">
-                                    {product.price}
-                                  </span>
+                        {result.data.products.map((product, productIndex) => {
+                          // Extract numeric price
+                          const unitPrice =
+                            parseFloat(product.price.replace(/[^\d.-]/g, "")) ||
+                            0;
+                          const quantity = product.quantity ?? 1;
+                          const totalPrice = unitPrice * quantity;
+
+                          const updateQuantity = (delta: number) => {
+                            const newQuantity = Math.max(1, quantity + delta);
+                            results[index].data!.products[productIndex] = {
+                              ...product,
+                              quantity: newQuantity,
+                            };
+                            setResults([...results]); // Trigger re-render
+                          };
+
+                          return (
+                            <div
+                              key={productIndex}
+                              className="bg-white p-4 rounded-md border border-gray-200 shadow-sm"
+                            >
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                {/* Product name */}
+                                <div className="col-span-2">
+                                  <p className="font-medium text-gray-800 mb-2">
+                                    {product.name}
+                                  </p>
+                                  <div className="text-sm text-gray-500">
+                                    Prix unitaire :{" "}
+                                    <span className="font-medium text-gray-700">
+                                      €{unitPrice.toFixed(2)}
+                                    </span>
+                                  </div>
+                                  <div className="text-sm text-gray-500">
+                                    Prix total :{" "}
+                                    <span className="font-medium text-green-700">
+                                      €{totalPrice.toFixed(2)}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Quantity & Controls */}
+                                <div className="flex flex-col md:items-end space-y-2">
+                                  <div className="flex items-center space-x-2">
+                                    <button
+                                      onClick={() => updateQuantity(-1)}
+                                      className="px-2 py-1 text-sm rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800"
+                                    >
+                                      -
+                                    </button>
+                                    <span className="bg-blue-50 px-3 py-1 rounded-full text-blue-700 font-medium">
+                                      Qté: {quantity}
+                                    </span>
+                                    <button
+                                      onClick={() => updateQuantity(+1)}
+                                      className="px-2 py-1 text-sm rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800"
+                                    >
+                                      +
+                                    </button>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </details>
                   </div>
