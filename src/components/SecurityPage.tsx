@@ -45,29 +45,32 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="max-w-md w-full">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-white flex items-center justify-center p-4">
+      <div className="w-full max-w-lg">
         {/* Logo/Header */}
-        <div className="text-center mb-8">
-          <div className="bg-primary-500 p-4 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-            <ShoppingCart className="h-10 w-10 text-white" />
+        <div className="text-center mb-12">
+          <div className="bg-gradient-to-r from-purple-500 to-blue-600 p-6 rounded-2xl w-24 h-24 mx-auto mb-6 flex items-center justify-center shadow-xl">
+            <ShoppingCart className="h-12 w-12 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-3">
             Assistant Commandes Shein
           </h1>
-          <p className="text-gray-600">Accès sécurisé requis</p>
+          <p className="text-gray-600 font-medium text-lg">
+            Accès sécurisé requis
+          </p>
         </div>
 
         {/* Security Form */}
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          <div className="text-center mb-6">
-            <Lock className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/30 p-10">
+          <div className="text-center mb-8">
+            <div className="bg-gradient-to-r from-purple-100 to-blue-100 p-4 rounded-2xl w-20 h-20 mx-auto mb-6 flex items-center justify-center shadow-lg">
+              <Lock className="h-10 w-10 text-purple-600" />
+            </div>
+            <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-3">
               Code d'accès
             </h2>
-            <p className="text-gray-600 text-sm">
-              Veuillez entrer le code à 4 caractères pour accéder à
-              l'application
+            <p className="text-gray-600 font-medium">
+              Entrez votre code à 4 caractères
             </p>
           </div>
 
@@ -83,10 +86,10 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
                   value={code}
                   onChange={handleCodeChange}
                   placeholder="••••"
-                  className={`w-full px-4 py-3 text-center text-2xl font-mono tracking-widest border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
+                  className={`w-full px-4 py-3 text-center text-2xl font-mono tracking-widest border rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 ${
                     error
                       ? "border-red-300 bg-red-50"
-                      : "border-gray-300 bg-white text-gray-500"
+                      : "border-purple-200 bg-white/80 text-gray-700 shadow-sm hover:shadow-md"
                   }`}
                   maxLength={4}
                   autoComplete="off"
@@ -96,7 +99,7 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
                 <button
                   type="button"
                   onClick={() => setShowCode(!showCode)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-purple-400 hover:text-purple-600 transition-colors duration-200"
                   disabled={isLoading}
                 >
                   {showCode ? (
@@ -114,10 +117,10 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
             <button
               type="submit"
               disabled={code.length !== 4 || isLoading}
-              className={`w-full py-3 px-4 rounded-lg font-medium transition-colors ${
+              className={`w-full py-3 px-4 rounded-xl font-medium transition-all duration-200 shadow-lg ${
                 code.length === 4 && !isLoading
-                  ? "bg-primary-600 hover:bg-primary-700 text-white"
-                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  ? "bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-purple-200 hover:shadow-xl"
+                  : "bg-gray-300 text-gray-500 cursor-not-allowed shadow-gray-200"
               }`}
             >
               {isLoading ? (
@@ -132,8 +135,8 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
           </form>
 
           {/* Security notice */}
-          <div className="mt-6 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-xs text-blue-800 text-center">
+          <div className="mt-6 p-3 bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-xl">
+            <p className="text-xs text-purple-800 text-center font-medium">
               🔒 Code de sécurité requis pour accéder à l'application
             </p>
           </div>
@@ -141,7 +144,7 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
 
         {/* Footer */}
         <div className="text-center mt-8">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 font-medium">
             Gérez facilement les commandes de vos clients
           </p>
         </div>

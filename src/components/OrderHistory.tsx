@@ -129,10 +129,12 @@ const OrderHistory = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border p-6">
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-600">
+      <div className="flex items-center justify-center py-16">
+        <div className="text-center">
+          <div className="bg-gradient-to-r from-blue-100 to-purple-100 p-6 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+          </div>
+          <span className="text-gray-600 font-medium">
             Chargement de l'historique...
           </span>
         </div>
@@ -141,30 +143,39 @@ const OrderHistory = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header */}
-      <div className="bg-white rounded-lg shadow-sm border p-6">
-        <div className="flex items-center space-x-3">
-          <History className="h-6 w-6 text-purple-500" />
-          <h2 className="text-xl font-semibold text-gray-900">
+      <div className="flex items-center space-x-4 mb-8">
+        <div className="bg-gradient-to-r from-purple-500 to-indigo-600 p-3 rounded-xl shadow-lg">
+          <History className="h-6 w-6 text-white" />
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
             Historique des Commandes
           </h2>
+          <p className="text-sm text-gray-500 font-medium">
+            Consultez l'historique de toutes vos commandes
+          </p>
         </div>
-
-        {error && (
-          <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-red-700 text-sm">{error}</p>
-          </div>
-        )}
       </div>
 
+      {error && (
+        <div className="p-4 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-xl shadow-lg">
+          <p className="text-red-700 text-sm font-medium">{error}</p>
+        </div>
+      )}
+
       {orders.length === 0 ? (
-        <div className="bg-white rounded-lg shadow-sm border p-6">
-          <div className="text-center py-12 text-gray-500">
-            <History className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-            <p className="text-lg mb-2">Aucune commande dans l'historique</p>
-            <p className="text-sm">Les commandes envoyées apparaîtront ici</p>
+        <div className="text-center py-16 text-gray-500">
+          <div className="bg-gradient-to-r from-purple-100 to-indigo-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+            <History className="h-12 w-12 text-purple-500" />
           </div>
+          <p className="text-xl font-semibold mb-2 text-gray-700">
+            Aucune commande dans l'historique
+          </p>
+          <p className="text-sm text-gray-500">
+            Les commandes envoyées apparaîtront ici
+          </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

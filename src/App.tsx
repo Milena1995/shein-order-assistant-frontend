@@ -40,20 +40,20 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-gray-50">
+    <div className="min-h-screen w-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b w-full">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-lg border-b border-white/20 w-full">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-3">
-              <div className="bg-primary-500 p-2 rounded-lg">
+            <div className="flex items-center space-x-4">
+              <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-3 rounded-xl shadow-lg">
                 <ShoppingCart className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
                   Assistant Commandes Shein
                 </h1>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-500 font-medium">
                   Gérez facilement les commandes de vos clients
                 </p>
               </div>
@@ -62,29 +62,29 @@ function App() {
             {/* Logout Button */}
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+              className="flex items-center space-x-2 px-4 py-2.5 text-gray-600 hover:text-gray-800 hover:bg-white/60 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
               title="Se déconnecter"
             >
               <LogOut className="h-5 w-5" />
-              <span className="hidden sm:inline">Déconnexion</span>
+              <span className="hidden sm:inline font-medium">Déconnexion</span>
             </button>
           </div>
         </div>
       </header>
-      {/* Navigation Tabs */}+{" "}
-      <nav className="bg-white border-b w-full mt-[64px]">
+      {/* Navigation Tabs */}
+      <nav className="bg-white/70 backdrop-blur-md border-b border-white/30 w-full mt-[90px] shadow-sm">
         <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-8">
+          <div className="flex space-x-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as "form" | "history")}
-                  className={`flex items-center space-x-2 py-4 px-1 border-b-2 font-medium text-sm ${
+                  className={`flex items-center space-x-2 py-4 px-6 rounded-t-xl font-medium text-sm transition-all duration-200 ${
                     activeTab === tab.id
-                      ? "border-primary-500 text-primary-600"
-                      : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                      ? "bg-white text-blue-600 shadow-lg border-b-2 border-blue-500"
+                      : "text-gray-600 hover:text-gray-800 hover:bg-white/50"
                   }`}
                 >
                   <Icon className="h-5 w-5" />
@@ -97,30 +97,40 @@ function App() {
       </nav>
       {/* Main Content */}
       <main className="w-full px-4 sm:px-6 lg:px-8 py-8 pt-[112px]">
-        {activeTab === "form" ? (
-          <div className="space-y-8">
-            {/* Client Form */}
-            <ClientForm
-              clients={clients}
-              setClients={setClients}
-              onResultsUpdate={setResults}
-              isLoading={isLoading}
-              setIsLoading={setIsLoading}
-            />
+        <div className="max-w-7xl mx-auto">
+          {activeTab === "form" ? (
+            <div className="space-y-8">
+              {/* Client Form */}
+              <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
+                <ClientForm
+                  clients={clients}
+                  setClients={setClients}
+                  onResultsUpdate={setResults}
+                  isLoading={isLoading}
+                  setIsLoading={setIsLoading}
+                />
+              </div>
 
-            {/* Results Display */}
-            {results.length > 0 && (
-              <ResultsDisplay results={results} setResults={setResults} />
-            )}
+              {/* Results Display */}
+              {results.length > 0 && (
+                <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
+                  <ResultsDisplay results={results} setResults={setResults} />
+                </div>
+              )}
 
-            {/* Email Section */}
-            {results.some((r) => r.success) && (
-              <EmailSection results={results} />
-            )}
-          </div>
-        ) : (
-          <OrderHistory />
-        )}
+              {/* Email Section */}
+              {results.some((r) => r.success) && (
+                <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
+                  <EmailSection results={results} />
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
+              <OrderHistory />
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );
