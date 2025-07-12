@@ -1,5 +1,6 @@
 import { CheckCircle, XCircle, Package, DollarSign } from "lucide-react";
 import { ProcessedClient } from "../types";
+import { calculateClientTotals } from "../utils/calculations";
 
 interface ResultsDisplayProps {
   results: ProcessedClient[];
@@ -10,14 +11,24 @@ const ResultsDisplay = ({ results, setResults }: ResultsDisplayProps) => {
   const successfulResults = results.filter((r) => r.success && r.data);
   const failedResults = results.filter((r) => !r.success);
 
-  const total_usd = successfulResults.reduce(
-    (sum, r) => sum + (r.data?.totalUsd || 0),
-    0
-  );
-  const total_mur = successfulResults.reduce(
-    (sum, r) => sum + (r.data?.totalMur || 0),
-    0
-  );
+  // Calculate totals dynamically from current product quantities
+  const total_usd = successfulResults.reduce((sum, r) => {
+    if (!r.data?.products || !r.data?.exchangeRate) return sum;
+    const clientTotals = calculateClientTotals(
+      r.data.products,
+      r.data.exchangeRate
+    );
+    return sum + clientTotals.totalUsd;
+  }, 0);
+
+  const total_mur = successfulResults.reduce((sum, r) => {
+    if (!r.data?.products || !r.data?.exchangeRate) return sum;
+    const clientTotals = calculateClientTotals(
+      r.data.products,
+      r.data.exchangeRate
+    );
+    return sum + clientTotals.totalMur;
+  }, 0);
 
   return (
     <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -82,135 +93,147 @@ const ResultsDisplay = ({ results, setResults }: ResultsDisplayProps) => {
             Commandes Traitées avec Succès
           </h3>
           <div className="space-y-4">
-            {successfulResults.map((result, index) => (
-              <div
-                key={index}
-                className="border border-green-200 rounded-lg p-4 bg-green-50"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h4 className="font-medium text-gray-900">
-                      {result.data?.name}
-                    </h4>
-                    <p className="text-sm text-gray-600">
-                      {result.data?.email}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-semibold text-green-700">
-                      ${result.data?.totalUsd?.toFixed(2) || "0.00"}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      Rs {result.data?.totalMur?.toLocaleString() || "0"}
-                    </p>
-                  </div>
-                </div>
+            {successfulResults.map((result, index) => {
+              // Calculate dynamic totals for this client
+              const clientTotals =
+                result.data?.products && result.data?.exchangeRate
+                  ? calculateClientTotals(
+                      result.data.products,
+                      result.data.exchangeRate
+                    )
+                  : { totalUsd: 0, totalMur: 0 };
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                  <div>
-                    <span className="text-gray-500">Taux:</span>
-                    <span className="ml-1 font-medium text-gray-500">
-                      {result.data?.exchangeRate}
-                    </span>
+              return (
+                <div
+                  key={index}
+                  className="border border-green-200 rounded-lg p-4 bg-green-50"
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <div>
+                      <h4 className="font-medium text-gray-900">
+                        {result.data?.name}
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        {result.data?.email}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-lg font-semibold text-green-700">
+                        ${clientTotals.totalUsd.toFixed(2)}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        Rs {clientTotals.totalMur.toLocaleString()}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-gray-500">Paniers:</span>
-                    <span className="ml-1 font-medium text-gray-500">
-                      {result.data?.cartCount}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">Produits:</span>
-                    <span className="ml-1 font-medium text-gray-500">
-                      {result.data?.productCount}
-                    </span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-1" />
-                    <span className="text-green-700 font-medium">Traité</span>
-                  </div>
-                </div>
 
-                {/* Product Details */}
-                {result.data?.products && result.data.products.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-green-200">
-                    <details className="group">
-                      <summary className="cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
-                        Voir les produits ({result.data.products.length})
-                      </summary>
-                      <div className="mt-2 space-y-3">
-                        {result.data.products.map((product, productIndex) => {
-                          // Extract numeric price
-                          const unitPrice =
-                            parseFloat(product.price.replace(/[^\d.-]/g, "")) ||
-                            0;
-                          const quantity = product.quantity ?? 1;
-                          const totalPrice = unitPrice * quantity;
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div>
+                      <span className="text-gray-500">Taux:</span>
+                      <span className="ml-1 font-medium text-gray-500">
+                        {result.data?.exchangeRate}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Paniers:</span>
+                      <span className="ml-1 font-medium text-gray-500">
+                        {result.data?.cartCount}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Produits:</span>
+                      <span className="ml-1 font-medium text-gray-500">
+                        {result.data?.productCount}
+                      </span>
+                    </div>
+                    <div className="flex items-center">
+                      <CheckCircle className="h-4 w-4 text-green-500 mr-1" />
+                      <span className="text-green-700 font-medium">Traité</span>
+                    </div>
+                  </div>
 
-                          const updateQuantity = (delta: number) => {
-                            const newQuantity = Math.max(1, quantity + delta);
-                            results[index].data!.products[productIndex] = {
-                              ...product,
-                              quantity: newQuantity,
+                  {/* Product Details */}
+                  {result.data?.products && result.data.products.length > 0 && (
+                    <div className="mt-3 pt-3 border-t border-green-200">
+                      <details className="group">
+                        <summary className="cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
+                          Voir les produits ({result.data.products.length})
+                        </summary>
+                        <div className="mt-2 space-y-3">
+                          {result.data.products.map((product, productIndex) => {
+                            // Extract numeric price
+                            const unitPrice =
+                              parseFloat(
+                                product.price.replace(/[^\d.-]/g, "")
+                              ) || 0;
+                            const quantity = product.quantity ?? 1;
+                            const totalPrice = unitPrice * quantity;
+
+                            const updateQuantity = (delta: number) => {
+                              const newQuantity = Math.max(1, quantity + delta);
+                              results[index].data!.products[productIndex] = {
+                                ...product,
+                                quantity: newQuantity,
+                              };
+                              setResults([...results]); // Trigger re-render
                             };
-                            setResults([...results]); // Trigger re-render
-                          };
 
-                          return (
-                            <div
-                              key={productIndex}
-                              className="bg-white p-4 rounded-md border border-gray-200 shadow-sm"
-                            >
-                              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                {/* Product name */}
-                                <div className="col-span-2">
-                                  <p className="font-medium text-gray-800 mb-2">
-                                    {product.name}
-                                  </p>
-                                  <div className="text-sm text-gray-500">
-                                    Prix unitaire :{" "}
-                                    <span className="font-medium text-gray-700">
-                                      €{unitPrice.toFixed(2)}
-                                    </span>
+                            return (
+                              <div
+                                key={productIndex}
+                                className="bg-white p-4 rounded-md border border-gray-200 shadow-sm"
+                              >
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                  {/* Product name */}
+                                  <div className="col-span-2">
+                                    <p className="font-medium text-gray-800 mb-2">
+                                      {product.name}
+                                    </p>
+                                    <div className="text-sm text-gray-500">
+                                      Prix unitaire :{" "}
+                                      <span className="font-medium text-gray-700">
+                                        €{unitPrice.toFixed(2)}
+                                      </span>
+                                    </div>
+                                    <div className="text-sm text-gray-500">
+                                      Prix total :{" "}
+                                      <span className="font-medium text-green-700">
+                                        €{totalPrice.toFixed(2)}
+                                      </span>
+                                    </div>
                                   </div>
-                                  <div className="text-sm text-gray-500">
-                                    Prix total :{" "}
-                                    <span className="font-medium text-green-700">
-                                      €{totalPrice.toFixed(2)}
-                                    </span>
-                                  </div>
-                                </div>
 
-                                {/* Quantity & Controls */}
-                                <div className="flex flex-col md:items-end space-y-2">
-                                  <div className="flex items-center space-x-2">
-                                    <button
-                                      onClick={() => updateQuantity(-1)}
-                                      className="px-2 py-1 text-sm rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800"
-                                    >
-                                      -
-                                    </button>
-                                    <span className="bg-blue-50 px-3 py-1 rounded-full text-blue-700 font-medium">
-                                      Qté: {quantity}
-                                    </span>
-                                    <button
-                                      onClick={() => updateQuantity(+1)}
-                                      className="px-2 py-1 text-sm rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800"
-                                    >
-                                      +
-                                    </button>
+                                  {/* Quantity & Controls */}
+                                  <div className="flex flex-col md:items-end space-y-2">
+                                    <div className="flex items-center space-x-2">
+                                      <button
+                                        onClick={() => updateQuantity(-1)}
+                                        className="px-2 py-1 text-sm rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800"
+                                      >
+                                        -
+                                      </button>
+                                      <span className="bg-blue-50 px-3 py-1 rounded-full text-blue-700 font-medium">
+                                        Qté: {quantity}
+                                      </span>
+                                      <button
+                                        onClick={() => updateQuantity(+1)}
+                                        className="px-2 py-1 text-sm rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800"
+                                      >
+                                        +
+                                      </button>
+                                    </div>
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </details>
-                  </div>
-                )}
-              </div>
-            ))}
+                            );
+                          })}
+                        </div>
+                      </details>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
