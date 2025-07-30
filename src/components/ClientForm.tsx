@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Client, ProcessedClient } from "../types";
 import apiService from "../services/api";
+import ClientAutocomplete from "./ClientAutocomplete";
 
 interface ClientFormProps {
   clients: Client[];
@@ -51,6 +52,19 @@ const ClientForm: React.FC<ClientFormProps> = ({
     setClients(
       clients.map((client) =>
         client.id === id ? { ...client, [field]: value } : client
+      )
+    );
+  };
+
+  const updateClientNameAndEmail = (
+    id: string,
+    name: string,
+    email: string
+  ) => {
+    console.log("updateClientNameAndEmail called:", { id, name, email });
+    setClients(
+      clients.map((client) =>
+        client.id === id ? { ...client, name, email } : client
       )
     );
   };
@@ -291,14 +305,14 @@ const ClientForm: React.FC<ClientFormProps> = ({
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Nom *
                 </label>
-                <input
-                  type="text"
+                <ClientAutocomplete
                   value={client.name}
-                  onChange={(e) =>
-                    updateClient(client.id, "name", e.target.value)
-                  }
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
+                  email={client.email}
+                  onChange={(name, email) => {
+                    updateClientNameAndEmail(client.id, name, email);
+                  }}
                   placeholder="Nom du client"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
                 />
               </div>
 

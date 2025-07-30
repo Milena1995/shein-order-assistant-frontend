@@ -70,6 +70,33 @@ export const apiService = {
     return response.data;
   },
 
+  // Client management
+  async getAllClients(): Promise<{
+    success: boolean;
+    clients: Array<Omit<Client, "cartLinks">>;
+  }> {
+    const response = await api.get("/api/clients");
+    return response.data;
+  },
+
+  async searchClients(query: string): Promise<{
+    success: boolean;
+    clients: Array<Omit<Client, "cartLinks">>;
+  }> {
+    const response = await api.get(
+      `/api/clients/search?q=${encodeURIComponent(query)}`
+    );
+    return response.data;
+  },
+
+  async saveClient(client: Omit<Client, "cartLinks">): Promise<{
+    success: boolean;
+    message: string;
+  }> {
+    const response = await api.post("/api/clients", client);
+    return response.data;
+  },
+
   // Health check
   async healthCheck(): Promise<{
     status: string;
