@@ -1,15 +1,18 @@
 import { useState, useEffect } from "react";
-import { ShoppingCart, History, LogOut } from "lucide-react";
+import { ShoppingCart, History, LogOut, Users } from "lucide-react";
 import ClientForm from "./components/ClientForm";
 import ResultsDisplay from "./components/ResultsDisplay";
 import EmailSection from "./components/EmailSection";
 import OrderHistory from "./components/OrderHistory";
+import ClientsList from "./components/ClientsList";
 import SecurityPage from "./components/SecurityPage";
 import { Client, ProcessedClient } from "./types";
 import { isAuthenticated, clearAuth } from "./utils/auth";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<"form" | "history">("form");
+  const [activeTab, setActiveTab] = useState<"form" | "history" | "clients">(
+    "form"
+  );
   const [clients, setClients] = useState<Client[]>([]);
   const [results, setResults] = useState<ProcessedClient[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -32,6 +35,7 @@ function App() {
   const tabs = [
     { id: "form", label: "Nouvelle Commande", icon: ShoppingCart },
     { id: "history", label: "Historique", icon: History },
+    { id: "clients", label: "Clients", icon: Users },
   ];
 
   // Show security page if not authenticated
@@ -125,11 +129,15 @@ function App() {
                 </div>
               )}
             </div>
-          ) : (
+          ) : activeTab === "history" ? (
             <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
               <OrderHistory />
             </div>
-          )}
+          ) : activeTab === "clients" ? (
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
+              <ClientsList />
+            </div>
+          ) : null}
         </div>
       </main>
     </div>
