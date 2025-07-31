@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Users, Mail, Calendar, Search, Trash2, Edit3 } from "lucide-react";
+import { Users, Mail, Search, Trash2, Edit3 } from "lucide-react";
 import apiService from "../services/api";
 
 interface SavedClient {
@@ -73,7 +73,8 @@ const ClientsList: React.FC = () => {
               Clients Sauvegardés
             </h2>
             <p className="text-sm text-gray-500 font-medium">
-              {clients.length} client{clients.length !== 1 ? "s" : ""} enregistré{clients.length !== 1 ? "s" : ""}
+              {clients.length} client{clients.length !== 1 ? "s" : ""}{" "}
+              enregistré{clients.length !== 1 ? "s" : ""}
             </p>
           </div>
         </div>
@@ -103,10 +104,9 @@ const ClientsList: React.FC = () => {
             {searchQuery ? "Aucun client trouvé" : "Aucun client sauvegardé"}
           </p>
           <p className="text-sm text-gray-500">
-            {searchQuery 
-              ? "Essayez de modifier votre recherche" 
-              : "Les clients seront automatiquement sauvegardés lors du traitement des commandes"
-            }
+            {searchQuery
+              ? "Essayez de modifier votre recherche"
+              : "Les clients seront automatiquement sauvegardés lors du traitement des commandes"}
           </p>
         </div>
       ) : (
@@ -133,7 +133,7 @@ const ClientsList: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center space-x-2">
                   <button
                     className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
@@ -159,16 +159,20 @@ const ClientsList: React.FC = () => {
         <div className="bg-gradient-to-r from-blue-50/80 to-purple-50/80 backdrop-blur-sm border border-blue-200/30 rounded-xl p-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">{clients.length}</div>
+              <div className="text-2xl font-bold text-blue-600">
+                {clients.length}
+              </div>
               <div className="text-sm text-gray-600">Total Clients</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-purple-600">{filteredClients.length}</div>
+              <div className="text-2xl font-bold text-purple-600">
+                {filteredClients.length}
+              </div>
               <div className="text-sm text-gray-600">Résultats Affichés</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-green-600">
-                {new Set(clients.map(c => c.email.split('@')[1])).size}
+                {new Set(clients.map((c) => c.email.split("@")[1])).size}
               </div>
               <div className="text-sm text-gray-600">Domaines Email</div>
             </div>

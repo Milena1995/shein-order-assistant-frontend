@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ChevronDown, User } from "lucide-react";
-import { Client } from "../types";
 import apiService from "../services/api";
 
 interface ClientAutocompleteProps {
@@ -26,7 +25,6 @@ const ClientAutocomplete: React.FC<ClientAutocompleteProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [suggestions, setSuggestions] = useState<SavedClient[]>([]);
-  const [loading, setLoading] = useState(false);
   const [allClients, setAllClients] = useState<SavedClient[]>([]);
   const [inputValue, setInputValue] = useState(value);
   const inputRef = useRef<HTMLInputElement>(null);
