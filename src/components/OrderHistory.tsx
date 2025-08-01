@@ -9,6 +9,9 @@ import {
   Loader2,
   Check,
   X,
+  CreditCard,
+  Clock,
+  Ban,
 } from "lucide-react";
 import { OrderHistoryRow } from "../types"; // Using the updated interface
 import apiService from "../services/api";
@@ -37,6 +40,9 @@ const OrderHistory = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string>("");
   const [selectedOrder, setSelectedOrder] = useState<GroupedOrder | null>(null);
+  const [paymentUpdateLoading, setPaymentUpdateLoading] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     loadOrderHistory();
@@ -62,6 +68,7 @@ const OrderHistory = () => {
         totalMur: order.total_mur,
         exchangeRate: order.exchange_rate,
         productCount: order.product_count,
+        paymentStatus: order.payment_status || "pending",
       });
 
       grouped[order.id].emailResults.push({
@@ -92,6 +99,41 @@ const OrderHistory = () => {
       setError("Erreur de connexion au serveur");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const updatePaymentStatus = async (
+    orderId: string,
+    clientEmail: string,
+    status: "pending" | "paid" | "cancelled"
+  ) => {
+    const loadingKey = `${orderId}-${clientEmail}`;
+    try {
+      setPaymentUpdateLoading(loadingKey);
+      const response = await apiService.updatePaymentStatus(
+        orderId,
+        clientEmail,
+        status
+      );
+
+      if (response.success) {
+        // Reload the order history to get updated data
+        await loadOrderHistory();
+        // Update selected order if it's the one being modified
+        if (selectedOrder?.id === orderId) {
+          const updatedOrder = orders.find((order) => order.id === orderId);
+          if (updatedOrder) {
+            setSelectedOrder(updatedOrder);
+          }
+        }
+      } else {
+        setError("Failed to update payment status");
+      }
+    } catch (error) {
+      console.error("Error updating payment status:", error);
+      setError("Failed to update payment status");
+    } finally {
+      setPaymentUpdateLoading(null);
     }
   };
 
@@ -127,6 +169,39 @@ const OrderHistory = () => {
     });
   };
 
+  const getPaymentStatusIcon = (status: "pending" | "paid" | "cancelled") => {
+    switch (status) {
+      case "paid":
+        return <CreditCard className="h-4 w-4 text-green-500" />;
+      case "cancelled":
+        return <Ban className="h-4 w-4 text-red-500" />;
+      default:
+        return <Clock className="h-4 w-4 text-yellow-500" />;
+    }
+  };
+
+  const getPaymentStatusText = (status: "pending" | "paid" | "cancelled") => {
+    switch (status) {
+      case "paid":
+        return "Payé";
+      case "cancelled":
+        return "Annulé";
+      default:
+        return "En attente";
+    }
+  };
+
+  const getPaymentStatusColor = (status: "pending" | "paid" | "cancelled") => {
+    switch (status) {
+      case "paid":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "cancelled":
+        return "bg-red-100 text-red-800 border-red-200";
+      default:
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
@@ -149,13 +224,21 @@ const OrderHistory = () => {
         <div className="bg-gradient-to-r from-purple-500 to-indigo-600 p-3 rounded-xl shadow-lg">
           <History className="h-6 w-6 text-white" />
         </div>
-        <div>
+        <div className="flex-1">
           <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
             Historique des Commandes
           </h2>
           <p className="text-sm text-gray-500 font-medium">
-            Consultez l'historique de toutes vos commandes
+            Consultez l'historique et gérez les paiements par client
           </p>
+        </div>
+        <div className="hidden lg:block bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <div className="flex items-center space-x-2 text-xs text-blue-700">
+            <CreditCard className="h-4 w-4" />
+            <span className="font-medium">
+              Chaque client a son propre statut de paiement
+            </span>
+          </div>
         </div>
       </div>
 
@@ -227,6 +310,52 @@ const OrderHistory = () => {
                           </span>
                         </div>
                       </div>
+
+                      {/* Payment Status Summary */}
+                      <div className="mt-2">
+                        <div className="text-xs text-gray-500 mb-1">
+                          Paiements par client:
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          {(() => {
+                            const paidCount = order.clients.filter(
+                              (c) => c.paymentStatus === "paid"
+                            ).length;
+                            const pendingCount = order.clients.filter(
+                              (c) => c.paymentStatus === "pending"
+                            ).length;
+                            const cancelledCount = order.clients.filter(
+                              (c) => c.paymentStatus === "cancelled"
+                            ).length;
+
+                            return (
+                              <>
+                                <div className="flex items-center space-x-1">
+                                  <CreditCard className="h-3 w-3 text-green-500" />
+                                  <span className="text-xs text-green-600 font-medium">
+                                    {paidCount} payé{paidCount > 1 ? "s" : ""}
+                                  </span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <Clock className="h-3 w-3 text-yellow-500" />
+                                  <span className="text-xs text-yellow-600 font-medium">
+                                    {pendingCount} en attente
+                                  </span>
+                                </div>
+                                {cancelledCount > 0 && (
+                                  <div className="flex items-center space-x-1">
+                                    <Ban className="h-3 w-3 text-red-500" />
+                                    <span className="text-xs text-red-600 font-medium">
+                                      {cancelledCount} annulé
+                                      {cancelledCount > 1 ? "s" : ""}
+                                    </span>
+                                  </div>
+                                )}
+                              </>
+                            );
+                          })()}
+                        </div>
+                      </div>
                     </div>
                     <div className="flex items-center space-x-2">
                       <button
@@ -296,18 +425,28 @@ const OrderHistory = () => {
                   </div>
 
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-2">Clients</h4>
+                    <h4 className="font-medium text-gray-900 mb-2">
+                      Clients et Statuts de Paiement
+                    </h4>
+                    <p className="text-xs text-gray-500 mb-3">
+                      Chaque client a son propre statut de paiement indépendant
+                    </p>
                     <div className="space-y-2">
                       {selectedOrder.clients.map((client, index) => {
                         const emailResult = selectedOrder.emailResults[index];
+                        const loadingKey = `${selectedOrder.id}-${client.email}`;
+                        const isUpdating = paymentUpdateLoading === loadingKey;
+
                         return (
                           <div
                             key={index}
-                            className="bg-gray-50 p-3 rounded-lg"
+                            className="bg-gray-50 p-4 rounded-lg border"
                           >
-                            <div className="flex justify-between items-start">
-                              <div>
-                                <p className="font-medium">{client.name}</p>
+                            <div className="flex justify-between items-start mb-3">
+                              <div className="flex-1">
+                                <p className="font-medium text-gray-900">
+                                  {client.name}
+                                </p>
                                 <p className="text-sm text-gray-600">
                                   {client.email}
                                 </p>
@@ -316,13 +455,20 @@ const OrderHistory = () => {
                                 </p>
                               </div>
                               <div className="text-right">
-                                <p className="font-medium">
+                                <p className="font-medium text-gray-900">
                                   ${client.totalUsd.toFixed(2)}
                                 </p>
                                 <p className="text-sm text-gray-600">
                                   Rs {client.totalMur.toLocaleString()}
                                 </p>
-                                <div className="flex items-center justify-end mt-1">
+                              </div>
+                            </div>
+
+                            {/* Status Row */}
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-4">
+                                {/* Email Status */}
+                                <div className="flex items-center">
                                   {emailResult.success ? (
                                     <Check className="h-4 w-4 text-green-500" />
                                   ) : (
@@ -335,8 +481,96 @@ const OrderHistory = () => {
                                         : "text-red-600"
                                     }`}
                                   >
-                                    {emailResult.success ? "Envoyé" : "Échec"}
+                                    {emailResult.success
+                                      ? "Email envoyé"
+                                      : "Email échoué"}
                                   </span>
+                                </div>
+
+                                {/* Payment Status */}
+                                <div className="flex items-center">
+                                  {getPaymentStatusIcon(client.paymentStatus)}
+                                  <span
+                                    className={`ml-1 px-2 py-1 rounded-full text-xs font-medium border ${getPaymentStatusColor(
+                                      client.paymentStatus
+                                    )}`}
+                                  >
+                                    {getPaymentStatusText(client.paymentStatus)}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Payment Action Buttons */}
+                              <div className="flex flex-col space-y-2">
+                                <div className="text-xs text-gray-500 font-medium">
+                                  Actions pour {client.name}:
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  {client.paymentStatus !== "paid" && (
+                                    <button
+                                      onClick={() =>
+                                        updatePaymentStatus(
+                                          selectedOrder.id,
+                                          client.email,
+                                          "paid"
+                                        )
+                                      }
+                                      disabled={isUpdating}
+                                      className="px-3 py-1.5 bg-green-100 text-green-700 rounded-md text-xs font-medium hover:bg-green-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-1 border border-green-200"
+                                      title={`Marquer ${client.name} comme ayant payé`}
+                                    >
+                                      {isUpdating ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : (
+                                        <CreditCard className="h-3 w-3" />
+                                      )}
+                                      <span>✅ A payé</span>
+                                    </button>
+                                  )}
+
+                                  {client.paymentStatus !== "cancelled" && (
+                                    <button
+                                      onClick={() =>
+                                        updatePaymentStatus(
+                                          selectedOrder.id,
+                                          client.email,
+                                          "cancelled"
+                                        )
+                                      }
+                                      disabled={isUpdating}
+                                      className="px-3 py-1.5 bg-red-100 text-red-700 rounded-md text-xs font-medium hover:bg-red-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-1 border border-red-200"
+                                      title={`Annuler le paiement de ${client.name}`}
+                                    >
+                                      {isUpdating ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : (
+                                        <Ban className="h-3 w-3" />
+                                      )}
+                                      <span>❌ Annuler</span>
+                                    </button>
+                                  )}
+
+                                  {client.paymentStatus !== "pending" && (
+                                    <button
+                                      onClick={() =>
+                                        updatePaymentStatus(
+                                          selectedOrder.id,
+                                          client.email,
+                                          "pending"
+                                        )
+                                      }
+                                      disabled={isUpdating}
+                                      className="px-3 py-1.5 bg-yellow-100 text-yellow-700 rounded-md text-xs font-medium hover:bg-yellow-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-1 border border-yellow-200"
+                                      title={`Remettre ${client.name} en attente de paiement`}
+                                    >
+                                      {isUpdating ? (
+                                        <Loader2 className="h-3 w-3 animate-spin" />
+                                      ) : (
+                                        <Clock className="h-3 w-3" />
+                                      )}
+                                      <span>⏳ En attente</span>
+                                    </button>
+                                  )}
                                 </div>
                               </div>
                             </div>

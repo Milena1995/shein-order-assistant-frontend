@@ -29,7 +29,10 @@ export const apiService = {
   },
 
   // Send emails to selected clients
-  async sendEmails(selectedClients: ProcessedClient["data"][]): Promise<{
+  async sendEmails(
+    selectedClients: ProcessedClient["data"][],
+    originalClients?: Client[]
+  ): Promise<{
     success: boolean;
     message: string;
     results: EmailResult[];
@@ -39,7 +42,10 @@ export const apiService = {
       failed: number;
     };
   }> {
-    const response = await api.post("/api/send", { selectedClients });
+    const response = await api.post("/api/send", {
+      selectedClients,
+      originalClients,
+    });
     return response.data;
   },
 
@@ -49,6 +55,15 @@ export const apiService = {
     orders: OrderHistory[];
   }> {
     const response = await api.get("/api/history");
+    return response.data;
+  },
+
+  // Get order history with cart links
+  async getOrderHistoryWithLinks(): Promise<{
+    success: boolean;
+    orders: (OrderHistory & { cartLinks?: string[] })[];
+  }> {
+    const response = await api.get("/api/history-with-links");
     return response.data;
   },
 
@@ -112,6 +127,22 @@ export const apiService = {
     message: string;
   }> {
     const response = await api.post("/api/auth/validate", { code });
+    return response.data;
+  },
+
+  // Payment status management
+  async updatePaymentStatus(
+    orderId: string,
+    clientEmail: string,
+    status: "pending" | "paid" | "cancelled"
+  ): Promise<{
+    success: boolean;
+    message: string;
+  }> {
+    const response = await api.patch(`/api/orders/${orderId}/payment-status`, {
+      clientEmail,
+      status,
+    });
     return response.data;
   },
 };

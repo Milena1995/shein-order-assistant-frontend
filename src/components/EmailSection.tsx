@@ -1,13 +1,17 @@
 import React, { useState } from "react";
 import { Mail, Send, Loader2, CheckCircle, XCircle } from "lucide-react";
-import { ProcessedClient, EmailResult } from "../types";
+import { ProcessedClient, EmailResult, Client } from "../types";
 import apiService from "../services/api";
 
 interface EmailSectionProps {
   results: ProcessedClient[];
+  originalClients: Client[];
 }
 
-const EmailSection: React.FC<EmailSectionProps> = ({ results }) => {
+const EmailSection: React.FC<EmailSectionProps> = ({
+  results,
+  originalClients,
+}) => {
   const [selectedClients, setSelectedClients] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [emailResults, setEmailResults] = useState<EmailResult[]>([]);
@@ -46,7 +50,10 @@ const EmailSection: React.FC<EmailSectionProps> = ({ results }) => {
         .filter((r) => selectedClients.includes(r.data!.name))
         .map((r) => r.data!);
 
-      const response = await apiService.sendEmails(clientsToSend);
+      const response = await apiService.sendEmails(
+        clientsToSend,
+        originalClients
+      );
 
       if (response.success) {
         setEmailResults(response.results);

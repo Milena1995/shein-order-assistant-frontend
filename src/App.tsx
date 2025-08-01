@@ -1,18 +1,19 @@
 import { useState, useEffect } from "react";
-import { ShoppingCart, History, LogOut, Users } from "lucide-react";
+import { ShoppingCart, History, LogOut, Users, CreditCard } from "lucide-react";
 import ClientForm from "./components/ClientForm";
 import ResultsDisplay from "./components/ResultsDisplay";
 import EmailSection from "./components/EmailSection";
 import OrderHistory from "./components/OrderHistory";
 import ClientsList from "./components/ClientsList";
+import PaymentManagement from "./components/PaymentManagement";
 import SecurityPage from "./components/SecurityPage";
 import { Client, ProcessedClient } from "./types";
 import { isAuthenticated, clearAuth } from "./utils/auth";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<"form" | "history" | "clients">(
-    "form"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "form" | "history" | "clients" | "payments"
+  >("form");
   const [clients, setClients] = useState<Client[]>([]);
   const [results, setResults] = useState<ProcessedClient[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -34,6 +35,7 @@ function App() {
 
   const tabs = [
     { id: "form", label: "Nouvelle Commande", icon: ShoppingCart },
+    { id: "payments", label: "Paiements", icon: CreditCard },
     { id: "history", label: "Historique", icon: History },
     { id: "clients", label: "Clients", icon: Users },
   ];
@@ -125,9 +127,13 @@ function App() {
               {/* Email Section */}
               {results.some((r) => r.success) && (
                 <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
-                  <EmailSection results={results} />
+                  <EmailSection results={results} originalClients={clients} />
                 </div>
               )}
+            </div>
+          ) : activeTab === "payments" ? (
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
+              <PaymentManagement />
             </div>
           ) : activeTab === "history" ? (
             <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8">
