@@ -13,27 +13,8 @@ import {
   Clock,
   Ban,
 } from "lucide-react";
-import { OrderHistoryRow } from "../types"; // Using the updated interface
+import { OrderHistoryRow, GroupedOrder } from "../types"; // Using the updated interface
 import apiService from "../services/api";
-
-interface GroupedOrder {
-  id: string;
-  timestamp: string;
-  clients: {
-    name: string;
-    email: string;
-    totalUsd: number;
-    totalMur: number;
-    exchangeRate: number;
-    productCount: number;
-  }[];
-  emailResults: {
-    client: string;
-    email: string;
-    success: boolean;
-    messageId?: string;
-  }[];
-}
 
 const OrderHistory = () => {
   const [orders, setOrders] = useState<GroupedOrder[]>([]);

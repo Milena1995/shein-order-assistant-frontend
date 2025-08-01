@@ -12,9 +12,7 @@ import {
   Calendar,
   DollarSign,
   ExternalLink,
-  Link,
 } from "lucide-react";
-import { OrderHistoryRow } from "../types";
 import apiService from "../services/api";
 
 interface ClientPayment {
