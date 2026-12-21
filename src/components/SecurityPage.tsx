@@ -45,14 +45,14 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-white flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-purple-50 via-blue-50 to-white flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
         {/* Logo/Header */}
         <div className="text-center mb-12">
-          <div className="bg-gradient-to-r from-purple-500 to-blue-600 p-6 rounded-2xl w-24 h-24 mx-auto mb-6 flex items-center justify-center shadow-xl">
+          <div className="bg-linear-to-r from-purple-500 to-blue-600 p-6 rounded-2xl w-24 h-24 mx-auto mb-6 flex items-center justify-center shadow-xl">
             <ShoppingCart className="h-12 w-12 text-white" />
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-3">
+          <h1 className="text-4xl font-bold bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-3">
             Assistant Commandes Shein
           </h1>
           <p className="text-gray-600 font-medium text-lg">
@@ -63,10 +63,10 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
         {/* Security Form */}
         <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/30 p-10">
           <div className="text-center mb-8">
-            <div className="bg-gradient-to-r from-purple-100 to-blue-100 p-4 rounded-2xl w-20 h-20 mx-auto mb-6 flex items-center justify-center shadow-lg">
+            <div className="bg-linear-to-r from-purple-100 to-blue-100 p-4 rounded-2xl w-20 h-20 mx-auto mb-6 flex items-center justify-center shadow-lg">
               <Lock className="h-10 w-10 text-purple-600" />
             </div>
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-3">
+            <h2 className="text-2xl font-bold bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-3">
               Code d'accès
             </h2>
             <p className="text-gray-600 font-medium">
@@ -89,7 +89,7 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
                   className={`w-full px-4 py-3 text-center text-2xl font-mono tracking-widest border rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 ${
                     error
                       ? "border-red-300 bg-red-50"
-                      : "border-purple-200 bg-white/80 text-gray-700 shadow-sm hover:shadow-md"
+                      : "border-purple-200 bg-white/80 text-gray-700 shadow-xs hover:shadow-md"
                   }`}
                   maxLength={4}
                   autoComplete="off"
@@ -119,7 +119,7 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
               disabled={code.length !== 4 || isLoading}
               className={`w-full py-3 px-4 rounded-xl font-medium transition-all duration-200 shadow-lg ${
                 code.length === 4 && !isLoading
-                  ? "bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-purple-200 hover:shadow-xl"
+                  ? "bg-linear-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-purple-200 hover:shadow-xl"
                   : "bg-gray-300 text-gray-500 cursor-not-allowed shadow-gray-200"
               }`}
             >
@@ -135,7 +135,7 @@ const SecurityPage: React.FC<SecurityPageProps> = ({ onAuthenticated }) => {
           </form>
 
           {/* Security notice */}
-          <div className="mt-6 p-3 bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-xl">
+          <div className="mt-6 p-3 bg-linear-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-xl">
             <p className="text-xs text-purple-800 text-center font-medium">
               🔒 Code de sécurité requis pour accéder à l'application
             </p>

@@ -74,11 +74,11 @@ const EmailSection: React.FC<EmailSectionProps> = ({
   return (
     <div>
       <div className="flex items-center space-x-4 mb-8">
-        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-xl shadow-lg">
+        <div className="bg-linear-to-r from-blue-500 to-indigo-600 p-3 rounded-xl shadow-lg">
           <Mail className="h-6 w-6 text-white" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+          <h2 className="text-2xl font-bold bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
             Envoi des Emails
           </h2>
           <p className="text-sm text-gray-500 font-medium">
@@ -88,14 +88,14 @@ const EmailSection: React.FC<EmailSectionProps> = ({
       </div>
 
       {error && (
-        <div className="mb-8 p-4 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-xl shadow-lg">
+        <div className="mb-8 p-4 bg-red-50/80 backdrop-blur-xs border border-red-200/50 rounded-xl shadow-lg">
           <p className="text-red-700 text-sm font-medium">{error}</p>
         </div>
       )}
 
       {successfulResults.length === 0 ? (
         <div className="text-center py-16 text-gray-500">
-          <div className="bg-gradient-to-r from-blue-100 to-indigo-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+          <div className="bg-linear-to-r from-blue-100 to-indigo-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
             <Mail className="h-12 w-12 text-blue-500" />
           </div>
           <p className="text-xl font-semibold mb-2 text-gray-700">
@@ -111,7 +111,7 @@ const EmailSection: React.FC<EmailSectionProps> = ({
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-bold text-gray-800 flex items-center space-x-2">
-                <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full"></div>
+                <div className="w-2 h-2 bg-linear-to-r from-blue-500 to-indigo-600 rounded-full"></div>
                 <span>Sélectionner les Clients</span>
               </h3>
               <div className="flex items-center space-x-4">
@@ -143,7 +143,7 @@ const EmailSection: React.FC<EmailSectionProps> = ({
                       id={`client-${index}`}
                       checked={selectedClients.includes(result.data!.name)}
                       onChange={() => toggleClientSelection(result.data!.name)}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded-sm"
                     />
                     <label
                       htmlFor={`client-${index}`}
@@ -217,9 +217,9 @@ const EmailSection: React.FC<EmailSectionProps> = ({
                     }`}
                   >
                     {result.success ? (
-                      <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-green-500 shrink-0" />
                     ) : (
-                      <XCircle className="h-5 w-5 text-red-500 flex-shrink-0" />
+                      <XCircle className="h-5 w-5 text-red-500 shrink-0" />
                     )}
                     <div className="flex-1">
                       <p className="font-medium text-gray-900">

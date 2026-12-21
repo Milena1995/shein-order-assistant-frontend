@@ -15,9 +15,9 @@ A modern React frontend application for managing Shein orders for clients. This 
 
 ## 🏗️ Tech Stack
 
-- **React 18** with TypeScript for type safety
+- **React 19** with TypeScript for type safety, built with **Vite 8**
 - **Vite** for fast development and optimized builds
-- **TailwindCSS** for modern, responsive styling
+- **Tailwind CSS 4** for modern, responsive styling (theme in `src/index.css`)
 - **Lucide React** for beautiful icons
 - **Axios** for API communication
 - **ESLint** for code quality

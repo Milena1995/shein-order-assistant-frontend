@@ -183,11 +183,11 @@ const ClientForm: React.FC<ClientFormProps> = ({
     <div>
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center space-x-4">
-          <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-3 rounded-xl shadow-lg">
+          <div className="bg-linear-to-r from-blue-500 to-purple-600 p-3 rounded-xl shadow-lg">
             <Users className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+            <h2 className="text-2xl font-bold bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
               Informations Clients
             </h2>
             <p className="text-sm text-gray-500 font-medium">
@@ -197,7 +197,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
         </div>
         <button
           onClick={addClient}
-          className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+          className="flex items-center space-x-2 px-6 py-3 bg-linear-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
         >
           <Plus className="h-4 w-4" />
           <span className="font-medium">Ajouter Client</span>
@@ -205,15 +205,15 @@ const ClientForm: React.FC<ClientFormProps> = ({
       </div>
 
       {error && (
-        <div className="mb-8 p-4 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-xl shadow-lg">
+        <div className="mb-8 p-4 bg-red-50/80 backdrop-blur-xs border border-red-200/50 rounded-xl shadow-lg">
           <p className="text-red-700 text-sm font-medium">{error}</p>
         </div>
       )}
 
       {/* Global Settings */}
-      <div className="mb-8 p-8 bg-gradient-to-r from-blue-50/80 to-purple-50/80 backdrop-blur-sm border border-blue-200/30 rounded-xl shadow-lg">
+      <div className="mb-8 p-8 bg-linear-to-r from-blue-50/80 to-purple-50/80 backdrop-blur-xs border border-blue-200/30 rounded-xl shadow-lg">
         <h3 className="text-xl font-bold text-gray-800 mb-8 flex items-center space-x-3">
-          <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"></div>
+          <div className="w-3 h-3 bg-linear-to-r from-blue-500 to-purple-600 rounded-full"></div>
           <span>Paramètres de Commande</span>
         </h3>
 
@@ -227,7 +227,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
               type="date"
               value={orderDate}
               onChange={(e) => setOrderDate(e.target.value)}
-              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
+              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
             />
           </div>
 
@@ -242,7 +242,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
               onChange={(e) =>
                 setexchange_rate(parseFloat(e.target.value) || 0)
               }
-              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
+              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
               placeholder="40.00"
               min="0.01"
             />
@@ -258,7 +258,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
             <select
               value={fromCurrency}
               onChange={(e) => setFromCurrency(e.target.value)}
-              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
+              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
             >
               <option value="USD">USD ($)</option>
             </select>
@@ -271,7 +271,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
             <select
               value={toCurrency}
               onChange={(e) => setToCurrency(e.target.value)}
-              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
+              className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium text-lg"
             >
               <option value="MUR">MUR (Rs)</option>
             </select>
@@ -283,11 +283,11 @@ const ClientForm: React.FC<ClientFormProps> = ({
         {clients.map((client, clientIndex) => (
           <div
             key={client.id}
-            className="bg-white/50 backdrop-blur-sm border border-gray-200/50 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-200"
+            className="bg-white/50 backdrop-blur-xs border border-gray-200/50 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-200"
           >
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-bold text-gray-800 flex items-center space-x-2">
-                <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"></div>
+                <div className="w-2 h-2 bg-linear-to-r from-blue-500 to-purple-600 rounded-full"></div>
                 <span>Client {clientIndex + 1}</span>
               </h3>
               {clients.length > 1 && (
@@ -312,7 +312,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
                     updateClientNameAndEmail(client.id, name, email);
                   }}
                   placeholder="Nom du client"
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
                 />
               </div>
 
@@ -326,7 +326,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
                   onChange={(e) =>
                     updateClient(client.id, "email", e.target.value)
                   }
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
                   placeholder="email@example.com"
                 />
               </div>
@@ -352,15 +352,15 @@ const ClientForm: React.FC<ClientFormProps> = ({
                     key={linkIndex}
                     className="flex items-center space-x-3 p-3 bg-gray-50/50 rounded-xl"
                   >
-                    <LinkIcon className="h-5 w-5 text-blue-500 flex-shrink-0" />
+                    <LinkIcon className="h-5 w-5 text-blue-500 shrink-0" />
                     <input
                       type="url"
                       value={link}
                       onChange={(e) =>
                         updateCartLink(client.id, linkIndex, e.target.value)
                       }
-                      className="flex-1 px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
-                      placeholder="https://fr.shein.com/cart/..."
+                      className="flex-1 px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-xs transition-all duration-200 hover:shadow-md text-gray-800 font-medium"
+                      placeholder="Collez le lien ou le message de partage Shein"
                     />
                     {client.cartLinks.length > 1 && (
                       <button
@@ -379,7 +379,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
 
         {clients.length === 0 && (
           <div className="text-center py-16 text-gray-500">
-            <div className="bg-gradient-to-r from-blue-100 to-purple-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+            <div className="bg-linear-to-r from-blue-100 to-purple-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
               <Users className="h-12 w-12 text-blue-500" />
             </div>
             <p className="text-xl font-semibold mb-2 text-gray-700">
@@ -397,7 +397,7 @@ const ClientForm: React.FC<ClientFormProps> = ({
           <button
             onClick={handleGenerate}
             disabled={isLoading}
-            className="w-full flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 font-semibold text-lg"
+            className="w-full flex items-center justify-center space-x-3 px-8 py-4 bg-linear-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 font-semibold text-lg"
           >
             {isLoading ? (
               <>

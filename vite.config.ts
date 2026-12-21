@@ -21,11 +21,14 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
-    rollupOptions: {
+    // Vite 8 bundles with Rolldown: the old manualChunks object becomes codeSplitting groups
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-          utils: ["axios", "lucide-react"],
+        codeSplitting: {
+          groups: [
+            { name: "vendor", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: "utils", test: /node_modules[\\/](axios|lucide-react)[\\/]/ },
+          ],
         },
       },
     },

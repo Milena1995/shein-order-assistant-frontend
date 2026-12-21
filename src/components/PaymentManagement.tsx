@@ -237,11 +237,11 @@ const PaymentManagement = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center space-x-4 mb-8">
-        <div className="bg-gradient-to-r from-green-500 to-blue-600 p-3 rounded-xl shadow-lg">
+        <div className="bg-linear-to-r from-green-500 to-blue-600 p-3 rounded-xl shadow-lg">
           <CreditCard className="h-6 w-6 text-white" />
         </div>
         <div className="flex-1">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+          <h2 className="text-2xl font-bold bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
             Gestion des Paiements
           </h2>
           <p className="text-sm text-gray-500 font-medium">
@@ -251,14 +251,14 @@ const PaymentManagement = () => {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-xl shadow-lg">
+        <div className="p-4 bg-red-50/80 backdrop-blur-xs border border-red-200/50 rounded-xl shadow-lg">
           <p className="text-red-700 text-sm font-medium">{error}</p>
         </div>
       )}
 
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center space-x-3">
             <Users className="h-8 w-8 text-blue-500" />
             <div>
@@ -268,7 +268,7 @@ const PaymentManagement = () => {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center space-x-3">
             <CreditCard className="h-8 w-8 text-green-500" />
             <div>
@@ -278,7 +278,7 @@ const PaymentManagement = () => {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center space-x-3">
             <Clock className="h-8 w-8 text-yellow-500" />
             <div>
@@ -290,7 +290,7 @@ const PaymentManagement = () => {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
           <div className="flex items-center space-x-3">
             <DollarSign className="h-8 w-8 text-purple-500" />
             <div>
@@ -304,7 +304,7 @@ const PaymentManagement = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+      <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Search */}
           <div className="relative">
@@ -403,7 +403,7 @@ const PaymentManagement = () => {
             return (
               <div
                 key={`${payment.orderId}-${payment.clientEmail}`}
-                className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200"
+                className="bg-white p-6 rounded-xl border border-gray-200 shadow-xs hover:shadow-md transition-all duration-200"
               >
                 <div className="flex items-center justify-between">
                   {/* Client Info */}
@@ -451,7 +451,7 @@ const PaymentManagement = () => {
                                 href={link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center space-x-1 px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded text-xs font-medium transition-colors duration-200"
+                                className="inline-flex items-center space-x-1 px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-sm text-xs font-medium transition-colors duration-200"
                               >
                                 <ExternalLink className="h-3 w-3" />
                                 <span>Panier {index + 1}</span>

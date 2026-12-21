@@ -187,7 +187,7 @@ const OrderHistory = () => {
     return (
       <div className="flex items-center justify-center py-16">
         <div className="text-center">
-          <div className="bg-gradient-to-r from-blue-100 to-purple-100 p-6 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+          <div className="bg-linear-to-r from-blue-100 to-purple-100 p-6 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
             <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
           </div>
           <span className="text-gray-600 font-medium">
@@ -202,11 +202,11 @@ const OrderHistory = () => {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center space-x-4 mb-8">
-        <div className="bg-gradient-to-r from-purple-500 to-indigo-600 p-3 rounded-xl shadow-lg">
+        <div className="bg-linear-to-r from-purple-500 to-indigo-600 p-3 rounded-xl shadow-lg">
           <History className="h-6 w-6 text-white" />
         </div>
         <div className="flex-1">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+          <h2 className="text-2xl font-bold bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
             Historique des Commandes
           </h2>
           <p className="text-sm text-gray-500 font-medium">
@@ -224,14 +224,14 @@ const OrderHistory = () => {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-xl shadow-lg">
+        <div className="p-4 bg-red-50/80 backdrop-blur-xs border border-red-200/50 rounded-xl shadow-lg">
           <p className="text-red-700 text-sm font-medium">{error}</p>
         </div>
       )}
 
       {orders.length === 0 ? (
         <div className="text-center py-16 text-gray-500">
-          <div className="bg-gradient-to-r from-purple-100 to-indigo-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+          <div className="bg-linear-to-r from-purple-100 to-indigo-100 p-6 rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center">
             <History className="h-12 w-12 text-purple-500" />
           </div>
           <p className="text-xl font-semibold mb-2 text-gray-700">
@@ -262,7 +262,7 @@ const OrderHistory = () => {
               return (
                 <div
                   key={order.id}
-                  className={`bg-white rounded-lg shadow-sm border p-4 cursor-pointer transition-colors ${
+                  className={`bg-white rounded-lg shadow-xs border p-4 cursor-pointer transition-colors ${
                     selectedOrder?.id === order.id
                       ? "border-purple-300 bg-purple-50"
                       : "hover:border-gray-300"
@@ -382,7 +382,7 @@ const OrderHistory = () => {
           </div>
 
           {/* Order Details */}
-          <div className="bg-white rounded-lg shadow-sm border p-6">
+          <div className="bg-white rounded-lg shadow-xs border p-6">
             {selectedOrder ? (
               <div>
                 <h3 className="text-lg font-medium text-gray-900 mb-4">
